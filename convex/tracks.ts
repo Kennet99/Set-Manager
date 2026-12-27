@@ -40,3 +40,24 @@ export const deleteTrack = mutation({
     return await ctx.db.delete("tracks", args.trackId);
   },
 });
+
+// Search songs by title
+// export const searchTracksByTitle = query({
+//   args: { title: v.string() },
+//   handler: async (ctx, args) => {
+//     return await ctx.db
+//       .query("tracks")
+//       .withSearchIndex("by_title", args.title)
+//       .collect();
+//   },
+// });
+
+export const searchTracksByTitle = query({
+  args: { title: v.string() },
+  handler: async (ctx, args) => {
+    return await ctx.db
+      .query("tracks")
+      .withSearchIndex("by_title", (query) => query.search("title", args.title))
+      .take(10);
+  },
+});

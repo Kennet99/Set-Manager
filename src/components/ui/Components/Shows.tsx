@@ -72,7 +72,7 @@ export const Show = ({
                         handleSetSelectedSet(set);
                       }}
                     >
-                      Set this set
+                      View set
                     </Button>
                   </Card>
                 </div>

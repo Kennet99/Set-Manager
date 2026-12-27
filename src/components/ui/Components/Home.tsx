@@ -1,7 +1,7 @@
 import { api } from "../../../../convex/_generated/api";
 import { useQuery } from "convex/react";
-import { Show } from "./Show";
-import { Song } from "./Song";
+import { Show } from "./Shows";
+import { Song, SongOptionTypeEnum } from "./Song";
 import { useState } from "react";
 import type { Doc, Id } from "../../../../convex/_generated/dataModel";
 import { useNavigate } from "react-router";
@@ -52,6 +52,7 @@ export const HomePage = () => {
           bpm={setListTrack.track.bpm}
           musicalKey={setListTrack.track.musicalKey}
           duration={setListTrack.track.durationMs}
+          SongOptionType={SongOptionTypeEnum.Track}
         />
       ))}
     </>

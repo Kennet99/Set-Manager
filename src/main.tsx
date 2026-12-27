@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import "./index.css";
 import App from "./App.tsx";
-import { SongsPage } from "./components/ui/Components/SongsPage";
+import { SongsPage } from "./components/ui/Components/Songs Page.tsx";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { Navbar } from "./components/ui/Components/Navbar.tsx";
