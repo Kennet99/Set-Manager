@@ -13,6 +13,7 @@ type ShowProps = {
   venue?: string;
   selectedSet: Doc<"setlists"> | null;
   setSelectedSet: (setId: Doc<"setlists"> | null) => void;
+  navigateToSelectedSet: (setId: Id<"setlists">) => void;
 };
 
 export const Show = ({
@@ -22,6 +23,7 @@ export const Show = ({
   venue,
   selectedSet,
   setSelectedSet,
+  navigateToSelectedSet,
 }: ShowProps) => {
   // const [selectedSet, setSelectedSet] = useState<Id<"setlists"> | null>(null);
 
@@ -39,8 +41,9 @@ export const Show = ({
   // );
 
   const handleSetSelectedSet = (setId: Doc<"setlists">) => {
-    setSelectedSet(null);
+    // setSelectedSet(null);
     setSelectedSet(setId);
+    navigateToSelectedSet(setId._id);
   };
 
   return (
@@ -65,7 +68,9 @@ export const Show = ({
                     </p>
                     <Button
                       className="w-fit"
-                      onClick={() => handleSetSelectedSet(set)}
+                      onClick={() => {
+                        handleSetSelectedSet(set);
+                      }}
                     >
                       Set this set
                     </Button>

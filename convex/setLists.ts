@@ -1,11 +1,19 @@
 import { query } from "./_generated/server";
 import { v } from "convex/values";
 
-// Get all set
+// Get all sets
 export const getSetLists = query({
   args: {},
   handler: async (ctx) => {
     return await ctx.db.query("setlists").collect();
+  },
+});
+
+// Get set list by ID:
+export const getSetListById = query({
+  args: { setListId: v.id("setlists") },
+  handler: async (ctx, args) => {
+    return await ctx.db.get("setlists", args.setListId);
   },
 });
 
