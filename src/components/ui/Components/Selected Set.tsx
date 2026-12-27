@@ -2,12 +2,9 @@ import { useParams } from "react-router";
 import { api } from "../../../../convex/_generated/api";
 import type { Doc, Id } from "../../../../convex/_generated/dataModel";
 import { useQuery } from "convex/react";
-import { Song, SongOptionTypeEnum } from "./Song";
+import { Song, SongOptionTypeEnum } from "./Song Card";
 import { Button } from "../button";
 import { useState } from "react";
-import { Field } from "@base-ui/react/field";
-import { Input } from "../input";
-import { useGetSongs } from "../../../hooks/useGetSongs";
 import { SongPanel } from "./Song Panel";
 
 export const SelectedSet = () => {
@@ -52,6 +49,7 @@ export const SelectedSet = () => {
                 cueIn={track.cueIn?.name}
                 cueOut={track.cueOut?.name}
                 SongOptionType={SongOptionTypeEnum.Track}
+                setListId={selectedSetId as Id<"setlists">}
               />
             ))}
         </div>

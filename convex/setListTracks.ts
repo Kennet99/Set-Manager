@@ -29,12 +29,12 @@ export const getSetListTracksBySetListId = query({
       .withIndex("by_setlist", (q) => q.eq("setlistId", args.setListId))
       .collect();
 
-    //   Join each set list track with its corresponding track details
+    // Join each set list track with its corresponding track details
     const results = await Promise.all(
       setListTracks.map(async (setListTrack) => {
         const track = await ctx.db.get("tracks", setListTrack.trackId);
 
-        // Return the new shape with nested track details
+        // Return the new shape with nested track details as part of the track property
         return track ? { ...setListTrack, track } : null;
       }),
     );
@@ -50,17 +50,19 @@ export const addSongToSet = mutation({
     trackId: v.id("tracks"),
   },
   handler: async (ctx, args) => {
-    // First get the current set and the selected track
+    // Get the current set
     const currentSet = await ctx.db.get("setlists", args.setListId);
     if (!currentSet) {
       throw new Error("Set list not found");
     }
 
+    // Get the selected track
     const selectedTrack = await ctx.db.get("tracks", args.trackId);
     if (!selectedTrack) {
       throw new Error("Track not found");
     }
 
+    // Get existing tracks in the set to determine the next position
     const existingTracks = await ctx.db
       .query("setlistTracks")
       .withIndex("by_setlist", (q) => q.eq("setlistId", args.setListId))
@@ -69,11 +71,33 @@ export const addSongToSet = mutation({
       existingTracks.reduce((max, track) => Math.max(max, track.position), -1) +
       1;
 
+    // Insert the new set list track with the determined position
     return await ctx.db.insert("setlistTracks", {
       userId: currentSet.userId,
       setlistId: args.setListId,
       trackId: args.trackId,
       position,
     });
+  },
+});
+
+// Remove a song from a set:
+export const removeSongFromSet = mutation({
+  args: {
+    setListId: v.id("setlists"),
+    trackId: v.id("tracks"),
+  },
+  handler: async (ctx, args) => {
+    const setListTrack = await ctx.db
+      .query("setlistTracks")
+      .withIndex("by_track", (q) => q.eq("trackId", args.trackId))
+      .filter((q) => q.eq(q.field("setlistId"), args.setListId))
+      .first();
+
+    if (!setListTrack) {
+      throw new Error("Set list track not found");
+    }
+
+    return await ctx.db.delete("setlistTracks", setListTrack._id);
   },
 });

@@ -1,6 +1,6 @@
 import { Input } from "../input";
 // import { Button } from "../button";
-import { Song, SongOptionTypeEnum } from "./Song";
+import { Song, SongOptionTypeEnum } from "./Song Card";
 import type { Id } from "../../../../convex/_generated/dataModel";
 import { useGetSongs } from "../../../hooks/useGetSongs";
 import { useSearchSongs } from "../../../hooks/useSearchSongs";
@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import { api } from "../../../../convex/_generated/api";
 import { useMutation, useQuery } from "convex/react";
 import { useParams } from "react-router";
+import { SongResultSmall } from "./Song Panel Result";
 
 export const SongPanel = () => {
   const songs = useGetSongs();
@@ -35,7 +36,7 @@ export const SongPanel = () => {
   return (
     <div
       id="add-songs-panel"
-      className="flex flex-col gap-4 w-120 outline-1 p-4 h-full"
+      className="flex flex-col gap-4 min-w-64 outline-1 p-4 h-full"
     >
       <p>Add songs</p>
       {/* <Field orientation="horizontal"> */}
@@ -52,23 +53,38 @@ export const SongPanel = () => {
       />
       {/* </Field> */}
       {(submittedSearch ? searchQuery : songs.getSongs)?.map((song) => (
-        <Song
+        // <Song
+        //   key={song._id}
+        //   songId={song._id}
+        //   title={song.title}
+        //   artist={song.artist}
+        //   bpm={song.bpm}
+        //   musicalKey={song.musicalKey}
+        //   duration={song.durationMs}
+        //   SongOptionType={SongOptionTypeEnum.Standalone}
+        //   onAddSongToSet={({ setListId, trackId }) =>
+        //     addSongToSet({
+        //       setListId: setListId as Id<"setlists">,
+        //       trackId: trackId as Id<"tracks">,
+        //     })
+        //   }
+        //   setListId={selectedSetId}
+        //   isInSongPanel={trackIdsInSet().has(song._id)}
+        // />
+        <SongResultSmall
           key={song._id}
           songId={song._id}
           title={song.title}
-          artist={song.artist}
           bpm={song.bpm}
-          musicalKey={song.musicalKey}
-          duration={song.durationMs}
-          SongOptionType={SongOptionTypeEnum.Standalone}
-          onAddSongToSet={({ setListId, trackId }) =>
+          onRemoveSongFromSet={({ setListId, trackId }) =>
             addSongToSet({
               setListId: setListId as Id<"setlists">,
               trackId: trackId as Id<"tracks">,
             })
           }
           setListId={selectedSetId}
-          isInSongPanel={trackIdsInSet().has(song._id)}
+          trackId={song._id}
+          isSongInTheSet={trackIdsInSet().has(song._id)}
         />
       ))}
     </div>

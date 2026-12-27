@@ -1,4 +1,4 @@
-import { Song, SongOptionTypeEnum } from "./Song";
+import { Song, SongOptionTypeEnum } from "./Song Card";
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
 import { api } from "../../../../convex/_generated/api";
@@ -47,7 +47,7 @@ export const SongsPage = () => {
               bpm={bpm}
               musicalKey={musicalKey}
               duration={durationMs}
-              deleteSong={() => deleteTrack({ trackId })}
+              onRemoveSongFromLibrary={() => deleteTrack({ trackId })}
               SongOptionType={SongOptionTypeEnum.Standalone}
             />
           );
