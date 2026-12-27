@@ -63,7 +63,7 @@ export const Song = ({
 }: SongProps) => {
   const removeSongFromSet = useMutation(api.setListTracks.removeSongFromSet);
   return (
-    <Card className="group">
+    <Card className="group p-5">
       <div className="flex flex-col gap-1">
         <Button
           variant="destructive"
@@ -76,9 +76,11 @@ export const Song = ({
         >
           Remove from this set
         </Button>
-        <pre>ID: {songId}</pre>
-        {<h3 className="text-2xl">{title}</h3>}
-        <p className="text-lg text-muted-foreground">{artist}</p>
+        {/* <pre>ID: {songId}</pre> */}
+        {<h3 className="text-2xl text-start">{title}</h3>}
+        <p className="text-lg text-muted-foreground text-start pb-2">
+          {artist}
+        </p>
         <div className="flex flex-row gap-2 align-middle">
           {isInSongPanel && (
             <Badge variant="destructive">Song already in the set</Badge>

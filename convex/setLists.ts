@@ -1,4 +1,4 @@
-import { query } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
 // Get all sets
@@ -25,5 +25,15 @@ export const getSetListsByShowId = query({
       .query("setlists")
       .withIndex("by_show", (query) => query.eq("showId", args.showId))
       .collect();
+  },
+});
+
+// Delete a set
+export const deleteSetList = mutation({
+  args: {
+    setListId: v.id("setlists"),
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db.delete("setlists", args.setListId);
   },
 });

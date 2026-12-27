@@ -25,19 +25,22 @@ export const SongResultSmall = ({
   title,
   bpm,
   isSongInTheSet,
+  artist,
 }: SongResultSmallProps) => {
   // const removeSongFromSet = useMutation(api.setListTracks.removeSongFromSet);
   const addSongToSet = useMutation(api.setListTracks.addSongToSet);
   return (
-    <div className="stroke-pink-500 stroke-1 stroke-solid">
+    <div className="border-b-2 pb-4 border-gray-200">
       {/* <h3>{trackId}</h3> */}
-      <h3>{title}</h3>
-      <Badge>{bpm}</Badge>
-      {isSongInTheSet && (
+      <h3 className="font-semibold text-sm mb-1 text-left">{title}</h3>
+      <p className="text-xs text-gray-500 text-left">{artist}</p>
+      <Badge variant="secondary">{bpm} BPM</Badge>
+      {/* {isSongInTheSet && (
         <Badge variant="destructive">Already in this set</Badge>
-      )}
+      )} */}
       <Button
         size="sm"
+        disabled={isSongInTheSet}
         onClick={() =>
           addSongToSet({
             setListId: setListId as Id<"setlists">,

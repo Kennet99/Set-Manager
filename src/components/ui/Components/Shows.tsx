@@ -1,9 +1,9 @@
 import { useQuery, useMutation } from "convex/react";
-
 import { Card } from "../card";
 import { Button } from "../button";
 import { api } from "../../../../convex/_generated/api";
 import type { Doc, Id } from "../../../../convex/_generated/dataModel";
+import { Trash } from "lucide-react";
 
 type ShowProps = {
   showId: Id<"shows">;
@@ -44,6 +44,8 @@ export const Show = ({
     navigateToSelectedSet(setId._id);
   };
 
+  const deleteSet = useMutation(api.setLists.deleteSetList);
+
   return (
     <>
       <Card className="p-6">
@@ -64,14 +66,23 @@ export const Show = ({
                     <p key={set._id}>
                       {set.name} • {set._id}
                     </p>
-                    <Button
-                      className="w-fit"
-                      onClick={() => {
-                        handleSetSelectedSet(set);
-                      }}
-                    >
-                      View set
-                    </Button>
+                    <div className="flex flex-row gap-2 justify-between">
+                      <Button
+                        variant="destructive"
+                        className="w-fit"
+                        onClick={() => deleteSet({ setListId: set._id })}
+                      >
+                        <Trash />
+                      </Button>
+                      <Button
+                        className="w-fit"
+                        onClick={() => {
+                          handleSetSelectedSet(set);
+                        }}
+                      >
+                        View set
+                      </Button>
+                    </div>
                   </Card>
                 </div>
               ))}

@@ -36,13 +36,13 @@ export const SongPanel = () => {
   return (
     <div
       id="add-songs-panel"
-      className="flex flex-col gap-4 min-w-64 outline-1 p-4 h-full"
+      className="flex flex-col gap-4 min-w-64 border-r-2 p-4 border-gray-200"
     >
-      <p>Add songs</p>
+      <p className="font-semibold text-lg">Add songs</p>
       {/* <Field orientation="horizontal"> */}
       <Input
         type="search"
-        placeholder="Search..."
+        placeholder="Search for a song by name"
         value={searchText}
         onChange={(e) => setSearchText(e.target.value)}
         onKeyDown={(e) => {
@@ -75,6 +75,7 @@ export const SongPanel = () => {
           key={song._id}
           songId={song._id}
           title={song.title}
+          artist={song.artist}
           bpm={song.bpm}
           onRemoveSongFromSet={({ setListId, trackId }) =>
             addSongToSet({
