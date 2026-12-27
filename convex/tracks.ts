@@ -8,6 +8,16 @@ export const getTracks = query({
   },
 });
 
+// export const getTracksBySetID = query({
+//   args: { setId: v.id("setlists") },
+//   handler: async (ctx, args) => {
+//     return await ctx.db
+//       .query("setlists")
+//       .withIndex("by_identity", (query) => query.eq("userId", args.setId))
+//       .collect();
+//   },
+// });
+
 export const addTrack = mutation({
   args: {
     userId: v.id("users"),

@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as setListTracks from "../setListTracks.js";
 import type * as setLists from "../setLists.js";
 import type * as shows from "../shows.js";
 import type * as tracks from "../tracks.js";
@@ -19,6 +20,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  setListTracks: typeof setListTracks;
   setLists: typeof setLists;
   shows: typeof shows;
   tracks: typeof tracks;

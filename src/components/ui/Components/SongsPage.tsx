@@ -24,7 +24,7 @@ export const SongsPage = () => {
           return (
             <Song
               key={trackId}
-              id={trackId}
+              songId={trackId}
               title={title}
               artist={artist}
               bpm={bpm}

@@ -1,24 +1,80 @@
 import { useQuery, useMutation } from "convex/react";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { Card } from "../card";
 import { Button } from "../button";
 import { api } from "../../../../convex/_generated/api";
+import type { Doc, Id } from "../../../../convex/_generated/dataModel";
 
 type ShowProps = {
-  id: string;
+  showId: Id<"shows">;
   title: string;
   date?: string;
   venue?: string;
+  selectedSet: Doc<"setlists"> | null;
+  setSelectedSet: (setId: Doc<"setlists"> | null) => void;
 };
 
-export const Show = ({ id, title, date, venue }: ShowProps) => {
+export const Show = ({
+  showId,
+  title,
+  date,
+  venue,
+  selectedSet,
+  setSelectedSet,
+}: ShowProps) => {
+  // const [selectedSet, setSelectedSet] = useState<Id<"setlists"> | null>(null);
+
+  const setLists = useQuery(api.setLists.getSetListsByShowId, {
+    showId: showId,
+  });
+  const setList = useQuery(api.setLists.getSetLists);
+  // const setListTracksCount = setLists?.length;
+  // const setListTracks = useQuery(
+  //   api.setListTracks.getSetListTracksBySetListId,
+  //   {
+  //     // setListId: set?._id,
+  //     setListId: "j975hsj10a0jhjcjjdy009rsws8mwecs" as Id<"setLists">,
+  //   },
+  // );
+
+  const handleSetSelectedSet = (setId: Doc<"setlists">) => {
+    setSelectedSet(null);
+    setSelectedSet(setId);
+  };
+
   return (
-    <Card>
-      <h3>{title}</h3>
-      <p>{date}</p>
-      <p>{venue}</p>
-      <Button className="w-fit">View</Button>
-    </Card>
+    <>
+      <Card className="p-6">
+        <div className="flex flex-col gap-2 items-start">
+          <h3 className="text-lg font-bold">
+            {title} • {showId}
+          </h3>
+          <p>{date}</p>
+          <p>{venue}</p>
+          {setLists && (
+            <h4 className="text-md font-semibold">Sets for this show</h4>
+          )}
+          <div className="flex flex-row gap-8">
+            {setLists &&
+              setLists.map((set) => (
+                <div key={set._id}>
+                  <Card className="p-4">
+                    <p key={set._id}>
+                      {set.name} • {set._id}
+                    </p>
+                    <Button
+                      className="w-fit"
+                      onClick={() => handleSetSelectedSet(set)}
+                    >
+                      Set this set
+                    </Button>
+                  </Card>
+                </div>
+              ))}
+          </div>
+        </div>
+      </Card>
+    </>
   );
 };

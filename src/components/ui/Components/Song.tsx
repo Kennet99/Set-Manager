@@ -7,17 +7,17 @@ import { Button } from "../button";
 import { Badge } from "../badge";
 
 type SongProps = {
-  id: string;
+  songId: string;
   title: string;
   artist: string;
   bpm: number;
   musicalKey: string;
   duration: number;
-  deleteSong: (id: string) => void;
+  deleteSong?: (id: string) => void;
 };
 
 export const Song = ({
-  id,
+  songId,
   title,
   artist,
   bpm,
@@ -28,7 +28,7 @@ export const Song = ({
   return (
     <Card className="group">
       <div className="flex flex-col gap-1">
-        <pre>ID: {id}</pre>
+        <pre>ID: {songId}</pre>
         <h3 className="text-2xl">{title}</h3>
         <p className="text-lg text-muted-foreground">{artist}</p>
         <div className="flex flex-row gap-2 align-middle">
@@ -37,7 +37,7 @@ export const Song = ({
           <Badge>{duration} sec</Badge>
           <Button
             className="w-fit invisible group-hover:visible group-focus-within:visible"
-            onClick={() => deleteSong(id)}
+            onClick={() => deleteSong?.(songId)}
           >
             Delete
           </Button>
