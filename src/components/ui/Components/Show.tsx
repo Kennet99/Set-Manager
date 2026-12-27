@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 
 import { Card } from "../card";
 import { Button } from "../button";
-// import { api } from "../../../../convex/_generated/api";
+import { api } from "../../../../convex/_generated/api";
 
 type ShowProps = {
   id: string;
@@ -11,8 +11,6 @@ type ShowProps = {
   date?: string;
   venue?: string;
 };
-
-// const shows = useQuery(api.shows.list);
 
 export const Show = ({ id, title, date, venue }: ShowProps) => {
   return (

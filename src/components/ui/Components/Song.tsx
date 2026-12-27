@@ -1,5 +1,5 @@
-import { useQuery, useMutation } from "convex/react";
-import { useState, useEffect } from "react";
+// import { useQuery, useMutation } from "convex/react";
+// import { useState, useEffect } from "react";
 // import { api } from "../../../../convex/_generated/api";
 
 import { Card } from "../card";
@@ -28,7 +28,7 @@ export const Song = ({
   return (
     <Card className="group">
       <div className="flex flex-col gap-1">
-        <pre>GUID: {id}</pre>
+        <pre>ID: {id}</pre>
         <h3 className="text-2xl">{title}</h3>
         <p className="text-lg text-muted-foreground">{artist}</p>
         <div className="flex flex-row gap-2 align-middle">
