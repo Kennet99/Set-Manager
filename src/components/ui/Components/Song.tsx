@@ -1,9 +1,10 @@
 import { useQuery, useMutation } from "convex/react";
 import { useState, useEffect } from "react";
+// import { api } from "../../../../convex/_generated/api";
 
 import { Card } from "../card";
 import { Button } from "../button";
-// import { api } from "../../../../convex/_generated/api";
+import { Badge } from "../badge";
 
 type SongProps = {
   id: string;
@@ -15,8 +16,6 @@ type SongProps = {
   deleteSong: (id: string) => void;
 };
 
-// const shows = useQuery(api.shows.list);
-
 export const Song = ({
   id,
   title,
@@ -27,16 +26,23 @@ export const Song = ({
   deleteSong,
 }: SongProps) => {
   return (
-    <Card>
-      <pre>GUID: {id}</pre>
-      <h3 className="text-2xl">{title}</h3>
-      <p className="text-lg">{artist}</p>
-      <p>{bpm}</p>
-      <p>{musicalKey}</p>
-      <p>{duration}</p>
-      <Button className="w-fit" onClick={() => deleteSong(id)}>
-        Delete
-      </Button>
+    <Card className="group">
+      <div className="flex flex-col gap-1">
+        <pre>GUID: {id}</pre>
+        <h3 className="text-2xl">{title}</h3>
+        <p className="text-lg text-muted-foreground">{artist}</p>
+        <div className="flex flex-row gap-2 align-middle">
+          <Badge>{bpm} BPM</Badge>
+          <Badge>{musicalKey}</Badge>
+          <Badge>{duration} sec</Badge>
+          <Button
+            className="w-fit invisible group-hover:visible group-focus-within:visible"
+            onClick={() => deleteSong(id)}
+          >
+            Delete
+          </Button>
+        </div>
+      </div>
     </Card>
   );
 };
