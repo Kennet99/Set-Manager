@@ -1,5 +1,4 @@
 import { useQuery, useMutation } from "convex/react";
-import { useEffect, useState } from "react";
 
 import { Card } from "../card";
 import { Button } from "../button";
@@ -30,7 +29,6 @@ export const Show = ({
   const setLists = useQuery(api.setLists.getSetListsByShowId, {
     showId: showId,
   });
-  const setList = useQuery(api.setLists.getSetLists);
   // const setListTracksCount = setLists?.length;
   // const setListTracks = useQuery(
   //   api.setListTracks.getSetListTracksBySetListId,

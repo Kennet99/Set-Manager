@@ -8,10 +8,10 @@ import { useState } from "react";
 import { Field } from "@base-ui/react/field";
 import { Input } from "../input";
 import { useGetSongs } from "../../../hooks/useGetSongs";
+import { SongPanel } from "./Song Panel";
 
 export const SelectedSet = () => {
   const { selectedSetId } = useParams();
-
   const selectedSet = useQuery(api.setLists.getSetListById, {
     setListId: selectedSetId as Id<"setlists">,
   });
@@ -25,37 +25,12 @@ export const SelectedSet = () => {
       : "skip",
   );
 
-  const songs = useGetSongs();
-
   const [showAddSongPanel, setShowAddSongPanel] = useState(true);
 
   return (
     <>
       <div id="selected-set-section" className="flex flex-row gap-8">
-        {showAddSongPanel && (
-          <div
-            id="add-songs-panel"
-            className="flex flex-col gap-4 w-40 outline-1 p-4 h-full"
-          >
-            <p>Add songs</p>
-            {/* <Field orientation="horizontal"> */}
-            <Input type="search" placeholder="Search..." />
-            <Button>Search</Button>
-            {/* </Field> */}
-            {songs.getSongs?.map((song) => (
-              <Song
-                key={song._id}
-                songId={song._id}
-                title={song.title}
-                artist={song.artist}
-                bpm={song.bpm}
-                musicalKey={song.musicalKey}
-                duration={song.durationMs}
-                SongOptionType={SongOptionTypeEnum.Standalone}
-              />
-            ))}
-          </div>
-        )}
+        {showAddSongPanel && <SongPanel />}
         <div id="selected-set-details" className="flex flex-col gap-4">
           <Button onClick={() => setShowAddSongPanel(!showAddSongPanel)}>
             Add song(s) to this set

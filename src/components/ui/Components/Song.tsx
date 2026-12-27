@@ -1,6 +1,7 @@
 import { Card } from "../card";
 import { Button } from "../button";
 import { Badge } from "../badge";
+import type { Id } from "../../../../convex/_generated/dataModel";
 
 // type SongOptionType = "standalone" | "track" | "mini";
 
@@ -21,6 +22,9 @@ type SongProps = {
   cueOut?: string;
   SongOptionType: SongOptionTypeEnum;
   deleteSong?: (id: string) => void;
+  onAddSongToSet?: (args: { setListId: string; trackId: string }) => void;
+  setListId?: string;
+  isInSongPanel?: boolean;
 };
 
 const songOptionType = (SongOptionType: SongOptionTypeEnum) => {
@@ -49,6 +53,9 @@ export const Song = ({
   cueOut,
   SongOptionType,
   deleteSong,
+  onAddSongToSet,
+  setListId,
+  isInSongPanel,
 }: SongProps) => {
   return (
     <Card className="group">
@@ -57,6 +64,9 @@ export const Song = ({
         {<h3 className="text-2xl">{title}</h3>}
         <p className="text-lg text-muted-foreground">{artist}</p>
         <div className="flex flex-row gap-2 align-middle">
+          {isInSongPanel && (
+            <Badge variant="destructive">Already In Song Panel</Badge>
+          )}
           <Badge>{bpm} BPM</Badge>
           <Badge>{musicalKey}</Badge>
           <Badge>{duration} sec</Badge>
@@ -68,6 +78,17 @@ export const Song = ({
             onClick={() => deleteSong?.(songId)}
           >
             Delete
+          </Button>
+          <Button
+            className="w-fit invisible group-hover:visible group-focus-within:visible"
+            onClick={() =>
+              onAddSongToSet?.({
+                setListId: setListId as Id<"setlists">,
+                trackId: songId as Id<"tracks">,
+              })
+            }
+          >
+            Add to Set
           </Button>
         </div>
       </div>
