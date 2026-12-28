@@ -27,6 +27,7 @@ export const getSetListTracksBySetListId = query({
     const setListTracks = await ctx.db
       .query("setlistTracks")
       .withIndex("by_setlist", (q) => q.eq("setlistId", args.setListId))
+      .order("desc")
       .collect();
 
     // Join each set list track with its corresponding track details
@@ -110,17 +111,17 @@ export const removeSongFromSet = mutation({
     trackId: v.id("tracks"),
   },
   handler: async (ctx, args) => {
-    const setListTrack = await ctx.db
+    const getSetListTrack = await ctx.db
       .query("setlistTracks")
       .withIndex("by_track", (q) => q.eq("trackId", args.trackId))
       .filter((q) => q.eq(q.field("setlistId"), args.setListId))
       .first();
 
-    if (!setListTrack) {
+    if (!getSetListTrack) {
       throw new Error("Set list track not found");
     }
 
-    return await ctx.db.delete("setlistTracks", setListTrack._id);
+    return await ctx.db.delete("setlistTracks", getSetListTrack._id);
   },
 });
 
@@ -131,9 +132,12 @@ export const editNote = mutation({
     note: v.string(),
   },
   handler: async (ctx, args) => {
-    const setListTrack = await ctx.db.get("setlistTracks", args.setListTrackId);
+    const getSetListTrack = await ctx.db.get(
+      "setlistTracks",
+      args.setListTrackId,
+    );
 
-    if (!setListTrack) {
+    if (!getSetListTrack) {
       throw new Error("Set list track not found");
     }
 

@@ -13,6 +13,7 @@ type ShowProps = {
   selectedSet: Doc<"setlists"> | null;
   setSelectedSet: (setId: Doc<"setlists"> | null) => void;
   navigateToSelectedSet: (setId: Id<"setlists">) => void;
+  onDeleteShow: () => void;
 };
 
 export const Show = ({
@@ -23,6 +24,7 @@ export const Show = ({
   selectedSet,
   setSelectedSet,
   navigateToSelectedSet,
+  onDeleteShow,
 }: ShowProps) => {
   const setLists = useQuery(api.setLists.getSetListsByShowId, {
     showId: showId,
@@ -40,11 +42,21 @@ export const Show = ({
     <>
       <Card className="p-6">
         <div className="flex flex-col gap-2 items-start">
-          <h3 className="text-lg font-bold">
-            {title} • {showId}
-          </h3>
-          <p>{date}</p>
-          <p>{venue}</p>
+          <div
+            id="show-top-wrapper"
+            className="flex flex-row justify-between items-center"
+          >
+            <div id="show-info" className="flex flex-col gap-2 items-start">
+              <h3 className="text-lg font-bold">
+                {title} • {showId}
+              </h3>
+              {date && <p>{date}</p>}
+              {venue && <p>{venue}</p>}
+            </div>
+            <Button variant="destructive" onClick={onDeleteShow}>
+              <Trash />
+            </Button>
+          </div>
           {setLists && (
             <h4 className="text-md font-semibold">Sets for this show</h4>
           )}

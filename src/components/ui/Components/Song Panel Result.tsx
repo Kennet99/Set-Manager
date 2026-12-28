@@ -40,8 +40,12 @@ export const SongResultSmall = ({
       {/* <h3>{trackId}</h3> */}
       <div id="top-wrapper" className="flex flex-row w-full gap-1">
         <div id="top-text-wrapper" className="flex flex-col gap-1 w-full">
-          <h3 className="font-semibold text-sm text-left">{title}</h3>
-          <p className="text-xs text-gray-500 pb-1 text-left">{artist}</p>
+          <h3 className="font-semibold text-sm text-left text-ellipsis whitespace-nowrap line-clamp-1 overflow-hidden">
+            {title}
+          </h3>
+          <p className="text-xs text-gray-500 pb-1 text-left text-ellipsis whitespace-nowrap line-clamp-1 overflow-hidden">
+            {artist}
+          </p>
           <Badge variant="secondary">{bpm} BPM</Badge>
           {/* {isSongInTheSet && (
         <Badge variant="destructive">Already in this set</Badge>

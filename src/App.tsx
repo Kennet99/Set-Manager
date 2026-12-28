@@ -37,7 +37,7 @@ export default function App() {
       />
 
       <main className="flex min-h-0 flex-1 overflow-hidden">
-        <div className="min-h-0 min-w-0 flex-1">
+        <div className="min-h-0 min-w-0 flex-1 items-center">
           <Outlet />
         </div>
       </main>

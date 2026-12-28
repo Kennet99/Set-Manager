@@ -15,7 +15,7 @@ export const SongsPage = () => {
 
   const tracks = submittedSearch ? searchQuery : allTracks;
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden p-4 gap-8 justify-center">
       {/* <div className="shrink-0"> */}
       <Input
         placeholder="Search songs by title"
@@ -28,7 +28,7 @@ export const SongsPage = () => {
         }}
       />
       {/* </div> */}
-      <div className="min-h-0 flex-1 overflow-y-auto p-4">
+      <div className="min-h-0 flex-1 overflow-y-auto flex flex-col gap-4">
         {tracks?.map((track) => (
           <Song
             key={track._id}

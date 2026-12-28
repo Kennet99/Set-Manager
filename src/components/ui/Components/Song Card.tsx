@@ -44,20 +44,20 @@ type SongProps = {
   note?: string;
 };
 
-const songOptionTypeBadge = (SongOptionType: SongOptionTypeEnum) => {
-  {
-    switch (SongOptionType) {
-      case SongOptionTypeEnum.Standalone:
-        return <Badge>Standalone</Badge>;
-      case SongOptionTypeEnum.Track:
-        return <Badge variant="secondary">Track</Badge>;
-      case SongOptionTypeEnum.Mini:
-        return <Badge variant="outline">Mini</Badge>;
-      default:
-        return null;
-    }
-  }
-};
+// const songOptionTypeBadge = (SongOptionType: SongOptionTypeEnum) => {
+//   {
+//     switch (SongOptionType) {
+//       case SongOptionTypeEnum.Standalone:
+//         return <Badge>Standalone</Badge>;
+//       case SongOptionTypeEnum.Track:
+//         return <Badge variant="secondary">Track</Badge>;
+//       case SongOptionTypeEnum.Mini:
+//         return <Badge variant="outline">Mini</Badge>;
+//       default:
+//         return null;
+//     }
+//   }
+// };
 
 export const Song = ({
   songId,
@@ -120,8 +120,12 @@ export const Song = ({
         </div>
         <div id="top-wrapper" className="flex flex-row justify-between">
           <div id="top-text-wrapper" className="flex flex-col gap-0">
-            <p className="text-xl text-start font-medium">{title}</p>
-            <p className="text-md text-muted-foreground text-start">{artist}</p>
+            <p className="text-xl text-start font-medium text-ellipsis whitespace-nowrap line-clamp-1 overflow-hidden">
+              {title}
+            </p>
+            <p className="text-md text-muted-foreground text-start text-ellipsis whitespace-nowrap line-clamp-1 overflow-hidden">
+              {artist}
+            </p>
           </div>
         </div>
         <div className="flex flex-row gap-2 align-middle">

@@ -42,7 +42,7 @@ export const SongPanel = ({ toggleSidebar }: SongPanelProps) => {
   return (
     <div
       id="add-songs-panel"
-      className="flex h-full min-h-0 w-64 shrink-0 flex-col border-r-2 border-gray-200 p-4 pb-0"
+      className="flex h-full min-h-0 w-72 shrink-0 flex-col border-r-2 border-gray-200 p-4 pb-0"
       style={{
         borderRight: `1px solid #e5e7eb`,
       }}
