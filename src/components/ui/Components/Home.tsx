@@ -46,13 +46,17 @@ export const HomePage = () => {
       {setListTracks?.map((setListTrack) => (
         <Song
           key={setListTrack._id}
+          setListTrackId={setListTrack._id}
           songId={setListTrack.track._id}
           title={setListTrack.track.title}
           artist={setListTrack.track.artist}
           bpm={setListTrack.track.bpm}
           musicalKey={setListTrack.track.musicalKey}
           duration={setListTrack.track.durationMs}
+          cueIn={setListTrack.cueIn?.name}
+          cueOut={setListTrack.cueOut?.name}
           SongOptionType={SongOptionTypeEnum.Track}
+          setListId={selectedSet?._id}
         />
       ))}
     </>

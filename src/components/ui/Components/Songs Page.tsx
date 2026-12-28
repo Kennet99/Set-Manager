@@ -15,43 +15,35 @@ export const SongsPage = () => {
 
   const tracks = submittedSearch ? searchQuery : allTracks;
   return (
-    <>
-      <Input
-        placeholder="Search songs by title"
-        value={searchText}
-        onChange={(e) => {
-          setSearchText(e.target.value);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            setSubmittedSearch(searchText);
-          }
-        }}
-      />
-      {tracks &&
-        tracks.map((track) => {
-          const {
-            _id: trackId,
-            title,
-            artist,
-            bpm,
-            musicalKey,
-            durationMs,
-          } = track;
-          return (
-            <Song
-              key={trackId}
-              songId={trackId}
-              title={title}
-              artist={artist}
-              bpm={bpm}
-              musicalKey={musicalKey}
-              duration={durationMs}
-              onRemoveSongFromLibrary={() => deleteTrack({ trackId })}
-              SongOptionType={SongOptionTypeEnum.Standalone}
-            />
-          );
-        })}
-    </>
+    <div className="flex h-full min-h-0 flex-col overflow-hidden">
+      <div className="shrink-0">
+        <Input
+          placeholder="Search songs by title"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              setSubmittedSearch(searchText);
+            }
+          }}
+        />
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        {tracks?.map((track) => (
+          <Song
+            key={track._id}
+            songId={track._id}
+            title={track.title}
+            artist={track.artist}
+            bpm={track.bpm}
+            musicalKey={track.musicalKey}
+            duration={track.durationMs}
+            onRemoveSongFromLibrary={() => deleteTrack({ trackId: track._id })}
+            SongOptionType={SongOptionTypeEnum.Standalone}
+          />
+        ))}
+      </div>
+    </div>
   );
 };

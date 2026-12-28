@@ -81,6 +81,28 @@ export const addSongToSet = mutation({
   },
 });
 
+// Update the cue point (cueIn or cueOut) for a set list track
+export const updateCuePoint = mutation({
+  args: {
+    setListTrackId: v.id("setlistTracks"),
+    cuePoint: v.union(v.literal("cueIn"), v.literal("cueOut")),
+    value: v.object({
+      name: v.string(),
+      color: v.string(),
+    }),
+  },
+  handler: async (ctx, args) => {
+    const setListTrack = await ctx.db.get("setlistTracks", args.setListTrackId);
+    if (!setListTrack) {
+      throw new Error("Set list track not found");
+    }
+
+    await ctx.db.patch("setlistTracks", args.setListTrackId, {
+      [args.cuePoint]: args.value,
+    });
+  },
+});
+
 // Remove a song from a set:
 export const removeSongFromSet = mutation({
   args: {

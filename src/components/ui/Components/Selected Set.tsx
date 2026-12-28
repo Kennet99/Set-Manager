@@ -26,9 +26,15 @@ export const SelectedSet = () => {
 
   return (
     <>
-      <div id="selected-set-section" className="flex flex-row gap-8">
+      <div
+        id="selected-set-section"
+        className="flex h-full min-h-0 flex-row overflow-hidden"
+      >
         {showAddSongPanel && <SongPanel isSidebarVisible={showAddSongPanel} />}
-        <div id="selected-set-details" className="flex flex-col gap-4">
+        <div
+          id="selected-set-details"
+          className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-8 overflow-y-scroll"
+        >
           <Button onClick={() => setShowAddSongPanel(!showAddSongPanel)}>
             Add song(s) to this set
           </Button>
@@ -40,6 +46,7 @@ export const SelectedSet = () => {
               //   <p key={track._id}>{track.track.title}</p>
               <Song
                 key={track._id}
+                setListTrackId={track._id}
                 songId={track.track._id}
                 title={track.track.title}
                 artist={track.track.artist}

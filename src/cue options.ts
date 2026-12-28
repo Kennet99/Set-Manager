@@ -1,0 +1,55 @@
+type CueOption = {
+  name: string;
+  color: string;
+};
+
+export const cueOptions: CueOption[] = [
+  {
+    name: "A",
+    color: "FF376F",
+  },
+  {
+    name: "B",
+    color: "45ACDB",
+  },
+  {
+    name: "C",
+    color: "7DC13D",
+  },
+  {
+    name: "D",
+    color: "AA72FF",
+  },
+  {
+    name: "E",
+    color: "30D26E",
+  },
+  {
+    name: "F",
+    color: "E0641B",
+  },
+  {
+    name: "G",
+    color: "305AFF",
+  },
+  {
+    name: "H",
+    color: "C3AF04",
+  },
+  {
+    name: "MEM 1",
+    color: "CD1C18",
+  },
+  {
+    name: "MEM 2",
+    color: "CD1C18",
+  },
+  {
+    name: "MEM 3",
+    color: "CD1C18",
+  },
+  {
+    name: "OUTRO",
+    color: "660033",
+  },
+];

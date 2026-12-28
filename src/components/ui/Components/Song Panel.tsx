@@ -46,59 +46,38 @@ export const SongPanel = ({ isSidebarVisible }: SongPanelProps) => {
   return (
     <div
       id="add-songs-panel"
-      className="flex flex-col gap-4 min-w-64 border-r-2 p-4 border-gray-200"
+      className="flex h-full min-h-0 w-64 shrink-0 flex-col border-r-2 border-gray-200 p-4"
     >
-      <p className="font-semibold text-lg">Add songs</p>
-      {/* <Button onClick={toggleSidebar}>Toggle</Button> */}
-      {/* <Field orientation="horizontal"> */}
-      <Input
-        type="search"
-        placeholder="Search for a song by name"
-        value={searchText}
-        onChange={(e) => setSearchText(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            setSubmittedSearch(searchText);
-          }
-        }}
-      />
-      {/* </Field> */}
-      {(submittedSearch ? searchQuery : songs.getSongs)?.map((song) => (
-        // <Song
-        //   key={song._id}
-        //   songId={song._id}
-        //   title={song.title}
-        //   artist={song.artist}
-        //   bpm={song.bpm}
-        //   musicalKey={song.musicalKey}
-        //   duration={song.durationMs}
-        //   SongOptionType={SongOptionTypeEnum.Standalone}
-        //   onAddSongToSet={({ setListId, trackId }) =>
-        //     addSongToSet({
-        //       setListId: setListId as Id<"setlists">,
-        //       trackId: trackId as Id<"tracks">,
-        //     })
-        //   }
-        //   setListId={selectedSetId}
-        //   isInSongPanel={trackIdsInSet().has(song._id)}
-        // />
-        <SongResultSmall
-          key={song._id}
-          songId={song._id}
-          title={song.title}
-          artist={song.artist}
-          bpm={song.bpm}
-          onRemoveSongFromSet={({ setListId, trackId }) =>
-            addSongToSet({
-              setListId: setListId as Id<"setlists">,
-              trackId: trackId as Id<"tracks">,
-            })
-          }
-          setListId={selectedSetId}
-          trackId={song._id}
-          isSongInTheSet={trackIdsInSet().has(song._id)}
+      <p className="shrink-0 text-lg font-semibold">Add songs</p>
+
+      <div className="shrink-0">
+        <Input
+          type="search"
+          placeholder="Search for a song by name"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              setSubmittedSearch(searchText);
+            }
+          }}
         />
-      ))}
+      </div>
+
+      <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+        {(submittedSearch ? searchQuery : songs.getSongs)?.map((song) => (
+          <SongResultSmall
+            key={song._id}
+            songId={song._id}
+            title={song.title}
+            artist={song.artist}
+            bpm={song.bpm}
+            setListId={selectedSetId}
+            trackId={song._id}
+            isSongInTheSet={trackIdsInSet().has(song._id)}
+          />
+        ))}
+      </div>
     </div>
   );
 };
