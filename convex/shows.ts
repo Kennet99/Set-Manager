@@ -31,3 +31,16 @@ export const deleteShow = mutation({
     return await ctx.db.delete(args.showId);
   },
 });
+
+// Update a show name
+export const updateShowName = mutation({
+  args: {
+    showId: v.id("shows"),
+    name: v.string(),
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db.patch("shows", args.showId, {
+      name: args.name,
+    });
+  },
+});

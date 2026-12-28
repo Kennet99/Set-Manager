@@ -1,9 +1,19 @@
 import { useQuery, useMutation } from "convex/react";
+import { useState } from "react";
 import { Card } from "../card";
 import { Button } from "../button";
 import { api } from "../../../../convex/_generated/api";
 import type { Doc, Id } from "../../../../convex/_generated/dataModel";
-import { Trash } from "lucide-react";
+import { Edit, Save, Trash } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../dialog";
+import { Input } from "../input";
 
 type ShowProps = {
   showId: Id<"shows">;
@@ -36,7 +46,32 @@ export const Show = ({
     navigateToSelectedSet(setId._id);
   };
 
+  const handleCreateSet = (name: string): void => {
+    createSet({
+      userId: MY_USER_ID as Id<"users">,
+      showId: showId,
+      name: name,
+    });
+    setSetName("");
+    setIsNewDialogOpen(false);
+  };
+
+  const handleEditSetName = (setId: Doc<"setlists">, name: string): void => {
+    setSetName(name);
+    setIsEditDialogOpen(true);
+  };
+
+  const MY_USER_ID = "jn72w3hcwmnh3npgdwde8yd24n8mtqcq";
+
+  const createSet = useMutation(api.setLists.createSetList);
   const deleteSet = useMutation(api.setLists.deleteSetList);
+  const updateShowName = useMutation(api.shows.updateShowName);
+
+  const [isNewDialogOpen, setIsNewDialogOpen] = useState(false);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+
+  const [setName, setSetName] = useState("");
+  const [updatedSetName, setUpdatedSetName] = useState("");
 
   return (
     <>
@@ -44,49 +79,134 @@ export const Show = ({
         <div className="flex flex-col gap-2 items-start">
           <div
             id="show-top-wrapper"
-            className="flex flex-row justify-between items-center"
+            className="flex flex-row w-full justify-between"
           >
-            <div id="show-info" className="flex flex-col gap-2 items-start">
+            <div
+              id="show-info"
+              className="flex flex-col gap-2 items-start justify-around"
+            >
               <h3 className="text-lg font-bold">
-                {title} • {showId}
+                {title} {venue && `• ${venue}`} {date && `• ${date}`}
               </h3>
-              {date && <p>{date}</p>}
-              {venue && <p>{venue}</p>}
             </div>
-            <Button variant="destructive" onClick={onDeleteShow}>
-              <Trash />
-            </Button>
+            {isEditDialogOpen && (
+              <Input
+                placeholder="Edit set name"
+                value={updatedSetName}
+                onChange={(e) => setUpdatedSetName(e.target.value)}
+              />
+            )}
+            <div className="flex flex-row gap-2">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  updateShowName({
+                    showId: showId as Id<"shows">,
+                    name: updatedSetName,
+                  });
+                  setIsEditDialogOpen(false);
+                }}
+              >
+                <Save />
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setIsEditDialogOpen(true);
+                }}
+              >
+                <Edit className="w-4 h-4" />
+              </Button>
+              <Button variant="destructive" onClick={onDeleteShow}>
+                {/* <Trash /> */}Delete show
+              </Button>
+              <Button
+                onClick={() => {
+                  setSetName("");
+                  setIsNewDialogOpen(true);
+                }}
+              >
+                Add a set
+              </Button>
+            </div>
           </div>
-          {setLists && (
-            <h4 className="text-md font-semibold">Sets for this show</h4>
-          )}
-          <div className="flex flex-row gap-8">
+          <div id="set-wrapper" className="flex flex-row gap-8">
+            <Dialog open={isNewDialogOpen} onOpenChange={setIsNewDialogOpen}>
+              <DialogTrigger>
+                {!setLists ||
+                  (setLists.length === 0 && (
+                    <div className="flex flex-col gap-2 items-start">
+                      <h4 className="text-md font-semibold">
+                        No sets for this show
+                      </h4>
+                      <Button>Add a set</Button>
+                    </div>
+                  ))}
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle className="text-lg font-bold text-primary">
+                    Add a new set
+                  </DialogTitle>
+                  {/* <DialogDescription>
+                  Fill in the details for the new set.
+                </DialogDescription> */}
+                </DialogHeader>
+                <form
+                  className="flex flex-col gap-4"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    createSet({
+                      userId: MY_USER_ID as Id<"users">,
+                      showId: showId,
+                      name: setName,
+                    });
+                  }}
+                >
+                  <Input
+                    placeholder="Set name"
+                    value={setName}
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      handleCreateSet(setName);
+                    }}
+                    onChange={(e) => {
+                      setSetName(e.target.value);
+                    }}
+                  />
+                  <Button onClick={() => handleCreateSet(setName)}>
+                    Add Set
+                  </Button>
+                </form>
+              </DialogContent>
+            </Dialog>
             {setLists &&
               setLists.map((set) => (
-                <div key={set._id}>
-                  <Card className="p-4">
-                    <p key={set._id}>
-                      {set.name} • {set._id}
-                    </p>
-                    <div className="flex flex-row gap-2 justify-between">
-                      <Button
-                        variant="destructive"
-                        className="w-fit"
-                        onClick={() => deleteSet({ setListId: set._id })}
-                      >
-                        <Trash />
-                      </Button>
-                      <Button
-                        className="w-fit"
-                        onClick={() => {
-                          handleSetSelectedSet(set);
-                        }}
-                      >
-                        View set
-                      </Button>
-                    </div>
-                  </Card>
-                </div>
+                <Card
+                  key={set._id}
+                  className="p-4 w-56 bg-neutral-100 border-0 stroke-2"
+                >
+                  <p className="font-semibold text-md" key={set._id}>
+                    {set.name}
+                  </p>
+                  <div className="flex flex-row gap-2 justify-between">
+                    <Button
+                      variant="destructive"
+                      className="w-fit"
+                      onClick={() => deleteSet({ setListId: set._id })}
+                    >
+                      <Trash />
+                    </Button>
+                    <Button
+                      className="w-fit"
+                      onClick={() => {
+                        handleSetSelectedSet(set);
+                      }}
+                    >
+                      View set
+                    </Button>
+                  </div>
+                </Card>
               ))}
           </div>
         </div>

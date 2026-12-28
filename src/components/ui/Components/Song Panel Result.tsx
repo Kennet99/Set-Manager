@@ -38,7 +38,10 @@ export const SongResultSmall = ({
       }}
     >
       {/* <h3>{trackId}</h3> */}
-      <div id="top-wrapper" className="flex flex-row w-full gap-1">
+      <div
+        id="top-wrapper"
+        className="group flex flex-row w-full gap-1 items-center"
+      >
         <div id="top-text-wrapper" className="flex flex-col gap-1 w-full">
           <h3 className="font-semibold text-sm text-left text-ellipsis whitespace-nowrap line-clamp-1 overflow-hidden">
             {title}
@@ -52,6 +55,7 @@ export const SongResultSmall = ({
       )} */}
         </div>
         <Button
+          className="group opacity-0 group-hover:opacity-100"
           size="sm"
           disabled={isSongInTheSet}
           onClick={() =>

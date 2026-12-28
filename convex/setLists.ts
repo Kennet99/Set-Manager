@@ -28,6 +28,22 @@ export const getSetListsByShowId = query({
   },
 });
 
+// Create a new set
+export const createSetList = mutation({
+  args: {
+    userId: v.id("users"),
+    showId: v.id("shows"),
+    name: v.string(),
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db.insert("setlists", {
+      userId: args.userId,
+      showId: args.showId,
+      name: args.name,
+    });
+  },
+});
+
 // Delete a set
 export const deleteSetList = mutation({
   args: {
@@ -35,5 +51,18 @@ export const deleteSetList = mutation({
   },
   handler: async (ctx, args) => {
     return await ctx.db.delete("setlists", args.setListId);
+  },
+});
+
+// Update a set name (NEEDS WIRING UP IN THE UI)
+export const updateSetName = mutation({
+  args: {
+    setListId: v.id("setlists"),
+    name: v.string(),
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db.patch("setlists", args.setListId, {
+      name: args.name,
+    });
   },
 });

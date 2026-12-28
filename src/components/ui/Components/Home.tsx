@@ -35,7 +35,7 @@ export const HomePage = () => {
   };
   return (
     <>
-      <div id="shows-wrapper" className="flex flex-col gap-4 p-4">
+      <div id="shows-wrapper" className="flex flex-col gap-8 p-4">
         <div className="top-wrapper flex flex-row justify-between items-center">
           <h3 className="text-lg font-semibold">My shows</h3>
           <Button variant="secondary" onClick={() => addShow(sampleShow)}>
