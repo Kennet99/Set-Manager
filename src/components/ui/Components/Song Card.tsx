@@ -30,7 +30,7 @@ type SongProps = {
   isInSongPanel?: boolean;
 };
 
-const songOptionType = (SongOptionType: SongOptionTypeEnum) => {
+const songOptionTypeBadge = (SongOptionType: SongOptionTypeEnum) => {
   {
     switch (SongOptionType) {
       case SongOptionTypeEnum.Standalone:
@@ -65,17 +65,21 @@ export const Song = ({
   return (
     <Card className="group p-5">
       <div className="flex flex-col gap-1">
-        <Button
-          variant="destructive"
-          onClick={() =>
-            removeSongFromSet({
-              setListId: setListId as Id<"setlists">,
-              trackId: songId as Id<"tracks">,
-            })
-          }
-        >
-          Remove from this set
-        </Button>
+        {songOptionTypeBadge(SongOptionType)}
+        {SongOptionType === SongOptionTypeEnum.Track ? (
+          <Button
+            variant="destructive"
+            onClick={() =>
+              removeSongFromSet({
+                setListId: setListId as Id<"setlists">,
+                trackId: songId as Id<"tracks">,
+              })
+            }
+          >
+            Remove from this set
+          </Button>
+        ) : null}
+
         {/* <pre>ID: {songId}</pre> */}
         {<h3 className="text-2xl text-start">{title}</h3>}
         <p className="text-lg text-muted-foreground text-start pb-2">
@@ -90,24 +94,28 @@ export const Song = ({
           <Badge>{duration} sec</Badge>
           {cueIn !== undefined && <Badge>Cue In: {cueIn}</Badge>}
           {cueOut !== undefined && <Badge>Cue Out: {cueOut}</Badge>}
-          {songOptionType(SongOptionType)}
-          <Button
-            className="w-fit invisible group-hover:visible group-focus-within:visible"
-            onClick={() => onRemoveSongFromLibrary?.(songId)}
-          >
-            Delete
-          </Button>
-          <Button
-            className="w-fit invisible group-hover:visible group-focus-within:visible"
-            onClick={() =>
-              onAddSongToSet?.({
-                setListId: setListId as Id<"setlists">,
-                trackId: songId as Id<"tracks">,
-              })
-            }
-          >
-            Add to Set
-          </Button>
+          {SongOptionType === SongOptionTypeEnum.Standalone ? (
+            <Button
+              variant="destructive"
+              className="w-fit invisible group-hover:visible group-focus-within:visible"
+              onClick={() => onRemoveSongFromLibrary?.(songId)}
+            >
+              Delete
+            </Button>
+          ) : null}
+          {SongOptionType === SongOptionTypeEnum.Standalone ? (
+            <Button
+              className="w-fit invisible group-hover:visible group-focus-within:visible"
+              onClick={() =>
+                onAddSongToSet?.({
+                  setListId: setListId as Id<"setlists">,
+                  trackId: songId as Id<"tracks">,
+                })
+              }
+            >
+              Add to Set
+            </Button>
+          ) : null}
         </div>
       </div>
     </Card>

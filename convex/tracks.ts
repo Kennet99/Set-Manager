@@ -33,6 +33,7 @@ export const addTrack = mutation({
   },
 });
 
+// Delete a track from the library
 export const deleteTrack = mutation({
   args: {
     trackId: v.id("tracks"),
@@ -42,6 +43,7 @@ export const deleteTrack = mutation({
   },
 });
 
+// Search for tracks by title
 export const searchTracksByTitle = query({
   args: { title: v.string() },
   handler: async (ctx, args) => {

@@ -9,8 +9,14 @@ import { api } from "../../../../convex/_generated/api";
 import { useMutation, useQuery } from "convex/react";
 import { useParams } from "react-router";
 import { SongResultSmall } from "./Song Panel Result";
+import { Button } from "../button";
 
-export const SongPanel = () => {
+type SongPanelProps = {
+  isSidebarVisible: boolean;
+};
+
+export const SongPanel = ({ isSidebarVisible }: SongPanelProps) => {
+  const [showAddSongPanel, setShowAddSongPanel] = useState(isSidebarVisible);
   const songs = useGetSongs();
   const { selectedSetId } = useParams();
 
@@ -33,12 +39,17 @@ export const SongPanel = () => {
     console.log("Track IDs in the set:", trackIdsInSet());
   }, [setListTracks]);
 
+  const toggleSidebar = () => {
+    setShowAddSongPanel(!showAddSongPanel);
+  };
+
   return (
     <div
       id="add-songs-panel"
       className="flex flex-col gap-4 min-w-64 border-r-2 p-4 border-gray-200"
     >
       <p className="font-semibold text-lg">Add songs</p>
+      {/* <Button onClick={toggleSidebar}>Toggle</Button> */}
       {/* <Field orientation="horizontal"> */}
       <Input
         type="search"

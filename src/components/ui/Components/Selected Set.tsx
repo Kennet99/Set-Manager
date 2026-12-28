@@ -27,7 +27,7 @@ export const SelectedSet = () => {
   return (
     <>
       <div id="selected-set-section" className="flex flex-row gap-8">
-        {showAddSongPanel && <SongPanel />}
+        {showAddSongPanel && <SongPanel isSidebarVisible={showAddSongPanel} />}
         <div id="selected-set-details" className="flex flex-col gap-4">
           <Button onClick={() => setShowAddSongPanel(!showAddSongPanel)}>
             Add song(s) to this set
