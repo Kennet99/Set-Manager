@@ -6,6 +6,7 @@ import { Song, SongOptionTypeEnum } from "./Song Card";
 import { Button } from "../button";
 import { useState } from "react";
 import { SongPanel } from "./Song Panel";
+import { Search } from "lucide-react";
 
 export const SelectedSet = () => {
   const { selectedSetId } = useParams();
@@ -30,16 +31,28 @@ export const SelectedSet = () => {
         id="selected-set-section"
         className="flex h-full min-h-0 flex-row overflow-hidden"
       >
-        {showAddSongPanel && <SongPanel isSidebarVisible={showAddSongPanel} />}
+        {showAddSongPanel && (
+          <SongPanel
+            toggleSidebar={() => setShowAddSongPanel(!showAddSongPanel)}
+          />
+        )}
         <div
           id="selected-set-details"
           className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto p-8 overflow-y-scroll"
         >
-          <Button onClick={() => setShowAddSongPanel(!showAddSongPanel)}>
-            Add song(s) to this set
-          </Button>
-          <h3>Selected Set: {selectedSetId ?? "None"}</h3>
-          {<p>{selectedSet?.name}</p>}
+          <div
+            id="set-heading"
+            className="flex flex-row justify-between items-center mb-4"
+          >
+            {<h3 className="text-2xl font-semibold">{selectedSet?.name}</h3>}
+            <Button
+              variant="secondary"
+              onClick={() => setShowAddSongPanel(!showAddSongPanel)}
+            >
+              <Search />
+            </Button>
+          </div>
+          {/* <h3>Selected Set: {selectedSetId ?? "None"}</h3> */}
           {/* <pre>{JSON.stringify(selectedSet, null, 2)}</pre> */}
           {setListTracks &&
             setListTracks.map((track) => (
@@ -55,8 +68,9 @@ export const SelectedSet = () => {
                 duration={track.track.durationMs}
                 cueIn={track.cueIn?.name}
                 cueOut={track.cueOut?.name}
-                SongOptionType={SongOptionTypeEnum.Track}
+                songOptionType={SongOptionTypeEnum.Track}
                 setListId={selectedSetId as Id<"setlists">}
+                note={track.note}
               />
             ))}
         </div>

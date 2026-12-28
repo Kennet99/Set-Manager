@@ -39,10 +39,10 @@ export const HomePage = () => {
             navigateToSelectedSet={navigateToSelectedSet}
           />
         ))}
-      <p className="pt-4 text-lg">Selected set: {selectedSet?.name}</p>
+      {/* <p className="pt-4 text-lg">Selected set: {selectedSet?.name}</p>
       <p>SELECTED SET OBJ:</p>
       <pre>{JSON.stringify(selectedSet, null, 2)}</pre>
-      <p className="pt-4 text-lg">Songs for the selected set:</p>
+      <p className="pt-4 text-lg">Songs for the selected set:</p> */}
       {setListTracks?.map((setListTrack) => (
         <Song
           key={setListTrack._id}
@@ -55,7 +55,7 @@ export const HomePage = () => {
           duration={setListTrack.track.durationMs}
           cueIn={setListTrack.cueIn?.name}
           cueOut={setListTrack.cueOut?.name}
-          SongOptionType={SongOptionTypeEnum.Track}
+          songOptionType={SongOptionTypeEnum.Track}
           setListId={selectedSet?._id}
         />
       ))}

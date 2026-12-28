@@ -32,7 +32,10 @@ export const SongResultSmall = ({
   return (
     <div
       id={`song-id: ${songId}`}
-      className="border-b-2 pb-4 border-gray-200 flex flex-row"
+      className=" pb-4 border-gray-200 flex flex-row"
+      style={{
+        borderBottom: `1px solid #e5e7eb`,
+      }}
     >
       {/* <h3>{trackId}</h3> */}
       <div id="top-wrapper" className="flex flex-row w-full gap-1">

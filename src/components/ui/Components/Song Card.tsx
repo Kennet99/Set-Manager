@@ -2,7 +2,7 @@ import { Card } from "../card";
 import { Button } from "../button";
 import { Badge } from "../badge";
 import type { Id } from "../../../../convex/_generated/dataModel";
-import { useMutation } from "convex/react";
+import { useQuery, useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import { cueOptions } from "../../../cue options";
 import {
@@ -13,7 +13,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../select";
-import { TrashIcon } from "lucide-react";
+import { SaveIcon, TrashIcon, EditIcon } from "lucide-react";
+import { Textarea } from "../textarea";
+import { useState } from "react";
 
 // type SongOptionType = "standalone" | "track" | "mini";
 
@@ -32,13 +34,14 @@ type SongProps = {
   duration?: number;
   cueIn?: string;
   cueOut?: string;
-  SongOptionType: SongOptionTypeEnum;
+  songOptionType: SongOptionTypeEnum;
   onRemoveSongFromLibrary?: (id: string) => void;
   onAddSongToSet?: (args: { setListId: string; trackId: string }) => void;
   onRemoveSongFromSet?: (args: { setListId: string; trackId: string }) => void;
   setListId?: string;
   isInSongPanel?: boolean;
   setListTrackId?: string;
+  note?: string;
 };
 
 const songOptionTypeBadge = (SongOptionType: SongOptionTypeEnum) => {
@@ -65,16 +68,25 @@ export const Song = ({
   duration,
   cueIn,
   cueOut,
-  SongOptionType,
+  songOptionType,
   onRemoveSongFromLibrary,
   onAddSongToSet,
-  // onRemoveSongFromSet,
+  onRemoveSongFromSet,
   setListId,
   isInSongPanel,
   setListTrackId,
+  note,
 }: SongProps) => {
+  // const tracks = useQuery(api.setListTracks.getSetListTracksBySetListId, {
+  //   setListId: setListId as Id<"setlists">,
+  // });
   const removeSongFromSet = useMutation(api.setListTracks.removeSongFromSet);
   const updateCuePoint = useMutation(api.setListTracks.updateCuePoint);
+  const editNote = useMutation(api.setListTracks.editNote);
+
+  const [showNoteEditor, setShowNoteEditor] = useState(false);
+
+  const showNoteEditorToggle = () => setShowNoteEditor(!showNoteEditor);
 
   const setCuePoint = async (
     cuePoint: "cueIn" | "cueOut",
@@ -99,7 +111,7 @@ export const Song = ({
   return (
     <Card className="group p-5 shrink-0">
       <div className="flex flex-col gap-1">
-        {/* {songOptionTypeBadge(SongOptionType)} */}
+        {/* {songOptionTypeBadge(songOptionType)} */}
         {/* <pre>Track ID: {songId}</pre>
         {setListTrackId && <pre>Set list track ID: {setListTrackId}</pre>} */}
         <div id="badge wrapper" className="flex flex-row gap-2">
@@ -108,7 +120,7 @@ export const Song = ({
         </div>
         <div id="top-wrapper" className="flex flex-row justify-between">
           <div id="top-text-wrapper" className="flex flex-col gap-0">
-            <p className="text-xl text-start">{title}</p>
+            <p className="text-xl text-start font-medium">{title}</p>
             <p className="text-md text-muted-foreground text-start">{artist}</p>
           </div>
         </div>
@@ -116,9 +128,9 @@ export const Song = ({
           {isInSongPanel && (
             <Badge variant="destructive">Song already in the set</Badge>
           )}
-          {/* {cueIn !== undefined && <Badge>Cue In: {cueIn}</Badge>}
-          {cueOut !== undefined && <Badge>Cue Out: {cueOut}</Badge>} */}
-          {SongOptionType === SongOptionTypeEnum.Standalone ? (
+          {/* {cueIn !== undefined && <Badge>Cue In: {cueIn}</Badge>} */}
+          {/* {cueOut !== undefined && <Badge>Cue Out: {cueOut}</Badge>} */}
+          {songOptionType === SongOptionTypeEnum.Standalone ? (
             <Button
               variant="destructive"
               className="w-fit invisible group-hover:visible group-focus-within:visible"
@@ -127,7 +139,7 @@ export const Song = ({
               Delete
             </Button>
           ) : null}
-          {SongOptionType === SongOptionTypeEnum.Standalone ? (
+          {songOptionType === SongOptionTypeEnum.Standalone ? (
             <Button
               className="w-fit invisible group-hover:visible group-focus-within:visible"
               onClick={() =>
@@ -141,98 +153,127 @@ export const Song = ({
             </Button>
           ) : null}
         </div>
-        <div
-          id="controls wrapper"
-          className="flex flex-row gap-2 justify-between"
-        >
-          <div id="cue-point-wrapper" className="flex gap-2">
-            <Select
-              items={cueOptions.map((item) => ({
-                label: item.name,
-                value: item.name,
-              }))}
-              value={cueIn ?? null}
-              onValueChange={(value) => setCuePoint("cueIn", value)}
-            >
-              <SelectTrigger
-                className="w-[100px] border-transparent text-white"
-                style={
-                  cueInOption
-                    ? {
-                        backgroundColor: `#${cueInOption.color}`,
-                        borderColor: `#${cueInOption.color}`,
-                      }
-                    : {
-                        backgroundColor: undefined,
-                        borderColor: `#e5e7eb`,
-                      }
+        {songOptionType === SongOptionTypeEnum.Track ? (
+          <div
+            id="controls wrapper"
+            className="flex flex-row gap-2 justify-between"
+          >
+            <div id="cue-point-wrapper" className="flex gap-2">
+              <Select
+                items={cueOptions.map((item) => ({
+                  label: item.name,
+                  value: item.name,
+                }))}
+                value={cueIn ?? null}
+                onValueChange={(value) => setCuePoint("cueIn", value)}
+              >
+                <SelectTrigger
+                  className="w-[100px] border-transparent text-white"
+                  style={
+                    cueInOption
+                      ? {
+                          fontWeight: "bold",
+                          backgroundColor: `#${cueInOption.color}`,
+                          borderColor: `#${cueInOption.color}`,
+                        }
+                      : {
+                          fontWeight: "bold",
+                          backgroundColor: undefined,
+                          borderColor: `#e5e7eb`,
+                        }
+                  }
+                >
+                  <SelectValue placeholder="IN" />
+                </SelectTrigger>
+
+                <SelectContent className="w-[100px]">
+                  <SelectGroup>
+                    {cueOptions.map((item) => (
+                      <SelectItem key={item.name} value={item.name}>
+                        {item.name}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+
+              <Select
+                items={cueOptions.map((item) => ({
+                  label: item.name,
+                  value: item.name,
+                }))}
+                value={cueOut ?? null}
+                onValueChange={(value) => setCuePoint("cueOut", value)}
+              >
+                <SelectTrigger
+                  className="w-[100px] border-transparent text-white"
+                  style={
+                    cueOutOption
+                      ? {
+                          fontWeight: "bold",
+                          backgroundColor: `#${cueOutOption.color}`,
+                          borderColor: `#${cueOutOption.color}`,
+                        }
+                      : {
+                          fontWeight: "bold",
+                          backgroundColor: undefined,
+                          borderColor: `#e5e7eb`,
+                        }
+                  }
+                >
+                  <SelectValue placeholder="OUT" />
+                </SelectTrigger>
+
+                <SelectContent className="w-[100px]">
+                  <SelectGroup>
+                    {cueOptions.map((item) => (
+                      <SelectItem key={item.name} value={item.name}>
+                        {item.name}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+            <div id="secondary-note-options" className="flex gap-2">
+              <Button
+                className="w-fit"
+                variant="secondary"
+                onClick={showNoteEditorToggle}
+              >
+                {showNoteEditor ? <SaveIcon /> : <EditIcon />}
+              </Button>
+              <Button
+                className="w-fit"
+                variant="destructive"
+                onClick={() =>
+                  removeSongFromSet({
+                    setListId: setListId as Id<"setlists">,
+                    trackId: songId as Id<"tracks">,
+                  })
                 }
               >
-                <SelectValue placeholder="Cue in" />
-              </SelectTrigger>
-
-              <SelectContent className="w-[100px]">
-                <SelectGroup>
-                  {cueOptions.map((item) => (
-                    <SelectItem key={item.name} value={item.name}>
-                      {item.name}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-
-            <Select
-              items={cueOptions.map((item) => ({
-                label: item.name,
-                value: item.name,
-              }))}
-              value={cueOut ?? null}
-              onValueChange={(value) => setCuePoint("cueOut", value)}
-            >
-              <SelectTrigger
-                className="w-[100px] border-transparent text-white"
-                style={
-                  cueOutOption
-                    ? {
-                        backgroundColor: `#${cueOutOption.color}`,
-                        borderColor: `#${cueOutOption.color}`,
-                      }
-                    : {
-                        backgroundColor: undefined,
-                        borderColor: `#e5e7eb`,
-                      }
-                }
-              >
-                <SelectValue placeholder="Cue out" />
-              </SelectTrigger>
-
-              <SelectContent className="w-[100px]">
-                <SelectGroup>
-                  {cueOptions.map((item) => (
-                    <SelectItem key={item.name} value={item.name}>
-                      {item.name}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+                <TrashIcon />
+              </Button>
+            </div>
           </div>
-          {SongOptionType === SongOptionTypeEnum.Track ? (
-            <Button
-              className="w-fit"
-              variant="destructive"
-              onClick={() =>
-                removeSongFromSet({
-                  setListId: setListId as Id<"setlists">,
-                  trackId: songId as Id<"tracks">,
-                })
-              }
-            >
-              <TrashIcon />
-            </Button>
-          ) : null}
-        </div>
+        ) : null}
+        {note && showNoteEditor ? (
+          <Textarea
+            className="mt-2 min-h-2"
+            value={note ?? ""}
+            onChange={(e) =>
+              editNote({
+                setListTrackId: setListTrackId as Id<"setlistTracks">,
+                note: e.target.value,
+              })
+            }
+          />
+        ) : (
+          <p className="whitespace-pre-wrap text-sm text-muted-foreground pt-2">
+            {note ?? ""}
+          </p>
+        )}
       </div>
     </Card>
   );

@@ -8,7 +8,7 @@ type NavbarProps = {
 export const Navbar = ({ onNewSongClick }: NavbarProps) => {
   return (
     <>
-      <div className="sticky top-0 z-50 flex shrink-0 items-center justify-between bg-gray-100 px-8">
+      <div className="sticky top-0 z-50 flex shrink-0 items-center justify-between bg-gray-100 px-4 h-16">
         <nav className="flex flex-row gap-8">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/songs">Songs</NavLink>

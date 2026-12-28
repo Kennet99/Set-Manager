@@ -10,13 +10,13 @@ import { useMutation, useQuery } from "convex/react";
 import { useParams } from "react-router";
 import { SongResultSmall } from "./Song Panel Result";
 import { Button } from "../button";
+import { ChevronLeft } from "lucide-react";
 
 type SongPanelProps = {
-  isSidebarVisible: boolean;
+  toggleSidebar: () => void;
 };
 
-export const SongPanel = ({ isSidebarVisible }: SongPanelProps) => {
-  const [showAddSongPanel, setShowAddSongPanel] = useState(isSidebarVisible);
+export const SongPanel = ({ toggleSidebar }: SongPanelProps) => {
   const songs = useGetSongs();
   const { selectedSetId } = useParams();
 
@@ -29,27 +29,33 @@ export const SongPanel = ({ isSidebarVisible }: SongPanelProps) => {
     selectedSetId ? { setListId: selectedSetId as Id<"setlists"> } : "skip",
   );
 
-  const addSongToSet = useMutation(api.setListTracks.addSongToSet);
+  // const addSongToSet = useMutation(api.setListTracks.addSongToSet);
 
   const trackIdsInSet = () => {
     return new Set(setListTracks?.map((entry) => entry.trackId) ?? []);
   };
 
-  useEffect(() => {
-    console.log("Track IDs in the set:", trackIdsInSet());
-  }, [setListTracks]);
-
-  const toggleSidebar = () => {
-    setShowAddSongPanel(!showAddSongPanel);
-  };
+  // useEffect(() => {
+  //   console.log("Track IDs in the set:", trackIdsInSet());
+  // }, [setListTracks]);
 
   return (
     <div
       id="add-songs-panel"
-      className="flex h-full min-h-0 w-64 shrink-0 flex-col border-r-2 border-gray-200 p-4"
+      className="flex h-full min-h-0 w-64 shrink-0 flex-col border-r-2 border-gray-200 p-4 pb-0"
+      style={{
+        borderRight: `1px solid #e5e7eb`,
+      }}
     >
-      <p className="shrink-0 text-lg font-semibold">Add songs</p>
-
+      <div
+        id="top-section"
+        className="flex flex-row justify-between items-center pb-2"
+      >
+        <p className="shrink-0 text-lg font-semibold pb-1">Add songs</p>
+        <Button size="xs" variant="secondary" onClick={toggleSidebar}>
+          <ChevronLeft />
+        </Button>
+      </div>
       <div className="shrink-0">
         <Input
           type="search"

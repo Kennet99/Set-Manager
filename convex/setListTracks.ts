@@ -20,7 +20,7 @@ export const getSetListTracks = query({
 //   },
 // });
 
-// Get the set list tracks by set list ID
+// Get all of the set list tracks by set list ID
 export const getSetListTracksBySetListId = query({
   args: { setListId: v.id("setlists") },
   handler: async (ctx, args) => {
@@ -121,5 +121,24 @@ export const removeSongFromSet = mutation({
     }
 
     return await ctx.db.delete("setlistTracks", setListTrack._id);
+  },
+});
+
+// Update the note for a set list track
+export const editNote = mutation({
+  args: {
+    setListTrackId: v.id("setlistTracks"),
+    note: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const setListTrack = await ctx.db.get("setlistTracks", args.setListTrackId);
+
+    if (!setListTrack) {
+      throw new Error("Set list track not found");
+    }
+
+    await ctx.db.patch("setlistTracks", args.setListTrackId, {
+      note: args.note,
+    });
   },
 });

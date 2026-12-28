@@ -16,19 +16,18 @@ export const SongsPage = () => {
   const tracks = submittedSearch ? searchQuery : allTracks;
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="shrink-0">
-        <Input
-          placeholder="Search songs by title"
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              setSubmittedSearch(searchText);
-            }
-          }}
-        />
-      </div>
-
+      {/* <div className="shrink-0"> */}
+      <Input
+        placeholder="Search songs by title"
+        value={searchText}
+        onChange={(e) => setSearchText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            setSubmittedSearch(searchText);
+          }
+        }}
+      />
+      {/* </div> */}
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         {tracks?.map((track) => (
           <Song
@@ -40,7 +39,7 @@ export const SongsPage = () => {
             musicalKey={track.musicalKey}
             duration={track.durationMs}
             onRemoveSongFromLibrary={() => deleteTrack({ trackId: track._id })}
-            SongOptionType={SongOptionTypeEnum.Standalone}
+            songOptionType={SongOptionTypeEnum.Standalone}
           />
         ))}
       </div>

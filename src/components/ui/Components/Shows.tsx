@@ -24,19 +24,9 @@ export const Show = ({
   setSelectedSet,
   navigateToSelectedSet,
 }: ShowProps) => {
-  // const [selectedSet, setSelectedSet] = useState<Id<"setlists"> | null>(null);
-
   const setLists = useQuery(api.setLists.getSetListsByShowId, {
     showId: showId,
   });
-  // const setListTracksCount = setLists?.length;
-  // const setListTracks = useQuery(
-  //   api.setListTracks.getSetListTracksBySetListId,
-  //   {
-  //     // setListId: set?._id,
-  //     setListId: "j975hsj10a0jhjcjjdy009rsws8mwecs" as Id<"setLists">,
-  //   },
-  // );
 
   const handleSetSelectedSet = (setId: Doc<"setlists">) => {
     // setSelectedSet(null);
