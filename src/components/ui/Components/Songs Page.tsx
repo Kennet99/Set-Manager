@@ -15,33 +15,37 @@ export const SongsPage = () => {
 
   const tracks = submittedSearch ? searchQuery : allTracks;
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden p-4 gap-8 justify-center">
-      {/* <div className="shrink-0"> */}
-      <Input
-        placeholder="Search songs by title"
-        value={searchText}
-        onChange={(e) => setSearchText(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            setSubmittedSearch(searchText);
-          }
-        }}
-      />
-      {/* </div> */}
-      <div className="min-h-0 flex-1 overflow-y-auto flex flex-col gap-4">
-        {tracks?.map((track) => (
-          <Song
-            key={track._id}
-            songId={track._id}
-            title={track.title}
-            artist={track.artist}
-            bpm={track.bpm}
-            musicalKey={track.musicalKey}
-            duration={track.durationMs}
-            onRemoveSongFromLibrary={() => deleteTrack({ trackId: track._id })}
-            songOptionType={SongOptionTypeEnum.Standalone}
-          />
-        ))}
+    <div className="flex h-full min-h-0 w-full flex-col overflow-hidden p-4 pb-0">
+      <div className="mx-auto w-full max-w-[640px] shrink-0 pb-4">
+        <Input
+          placeholder="Search songs by title"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              setSubmittedSearch(searchText);
+            }
+          }}
+        />
+      </div>
+      <div className="min-h-0 overflow-y-auto">
+        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4 pb-4 mt-1">
+          {tracks?.map((track) => (
+            <Song
+              key={track._id}
+              songId={track._id}
+              title={track.title}
+              artist={track.artist}
+              bpm={track.bpm}
+              musicalKey={track.musicalKey}
+              duration={track.durationMs}
+              onRemoveSongFromLibrary={() =>
+                deleteTrack({ trackId: track._id })
+              }
+              songOptionType={SongOptionTypeEnum.Standalone}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

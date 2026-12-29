@@ -12,6 +12,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  SelectLabel,
 } from "../select";
 import { SaveIcon, TrashIcon, EditIcon } from "lucide-react";
 import { Textarea } from "../textarea";
@@ -31,6 +32,7 @@ type SongProps = {
   bpm: number;
   musicalKey: string;
   duration?: number;
+  position?: number;
   cueIn?: string;
   cueOut?: string;
   songOptionType: SongOptionTypeEnum;
@@ -65,6 +67,7 @@ export const Song = ({
   bpm,
   musicalKey,
   duration,
+  position,
   cueIn,
   cueOut,
   songOptionType,
@@ -79,6 +82,7 @@ export const Song = ({
   // const tracks = useQuery(api.setListTracks.getSetListTracksBySetListId, {
   //   setListId: setListId as Id<"setlists">,
   // });
+  const getShows = useQuery(api.shows.getShows);
   const getSets = useQuery(api.setLists.getSetLists);
   // const getSetListTracks = useQuery(api.setListTracks.getSetListTracks);
   const setIdsContainingSong = useQuery(
@@ -89,6 +93,16 @@ export const Song = ({
   const updateCuePoint = useMutation(api.setListTracks.updateCuePoint);
   const editNote = useMutation(api.setListTracks.editNote);
   const addSongToSet = useMutation(api.setListTracks.addSongToSet);
+
+  // Create a grouped structure of sets by their corresponding show
+  const groupedSetsByShow = getShows
+    ?.map((show) => ({
+      // Spread in the show object and add the sets property belonging to the show
+      ...show,
+      sets: getSets?.filter((set) => set.showId === show._id) ?? [],
+    }))
+    // Filter whereby a show has at least one set
+    .filter((show) => show.sets.length > 0);
 
   const [showNoteEditor, setShowNoteEditor] = useState(false);
 
@@ -116,95 +130,122 @@ export const Song = ({
 
   const hasNote = note && note.trim().length > 0;
 
-  const [showAddToSet, setShowAddToSet] = useState(false);
-
-  // const [selectedSet, setSelectedSet] = useState<string | null>(
-  //   setListId ?? null,
-  // );
+  // const [showAddToSet, setShowAddToSet] = useState(false);
 
   return (
-    <Card className="group p-5 shrink-0">
+    <Card className="group mx-auto w-full max-w-[640px] shrink-0 p-5">
       <div className="flex flex-col gap-1">
-        {songOptionType === SongOptionTypeEnum.Standalone && (
-          <>
-            <Select
-              items={getSets?.map((set) => ({
-                label: set.name,
-                value: set._id,
-              }))}
-              value={setListId ?? ""}
-              onValueChange={(value) =>
-                addSongToSet({
-                  setListId: value as Id<"setlists">,
-                  trackId: songId as Id<"tracks">,
-                })
-              }
-            >
-              <SelectTrigger className="w-[200px] border-transparen">
-                <SelectValue placeholder="Choose a set" />
-              </SelectTrigger>
-
-              <SelectContent className="w-[200px]">
-                <SelectGroup>
-                  {getSets?.map((set) => (
-                    <SelectItem
-                      key={set._id}
-                      value={set._id}
-                      disabled={setIdsContainingSong?.includes(set._id)}
-                    >
-                      {set.name}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </>
-        )}
         {/* {songOptionTypeBadge(songOptionType)} */}
         {/* <pre>Track ID: {songId}</pre>
         {setListTrackId && <pre>Set list track ID: {setListTrackId}</pre>} */}
         <div id="badge wrapper" className="flex flex-row gap-2">
           <Badge>{bpm} BPM</Badge>
           <Badge variant="outline">{musicalKey}</Badge>
+          {position && <Badge variant="secondary">{position}</Badge>}
         </div>
-        <div id="top-wrapper" className="flex flex-row justify-between">
-          <div id="top-text-wrapper" className="flex flex-col gap-0">
-            <p className="text-xl text-start font-medium text-ellipsis whitespace-nowrap line-clamp-1 overflow-hidden">
+        <div
+          id="top-wrapper"
+          className="flex min-w-0 flex-row items-start justify-between gap-2"
+        >
+          <div
+            id="top-text-wrapper"
+            className="flex min-w-0 flex-1 flex-col gap-0"
+          >
+            <p className="line-clamp-1 truncate text-start text-xl font-medium">
               {title}
             </p>
-            <p className="text-md text-muted-foreground text-start text-ellipsis whitespace-nowrap line-clamp-1 overflow-hidden">
+            <p className="text-md line-clamp-1 truncate text-start text-muted-foreground">
               {artist}
             </p>
           </div>
-        </div>
-        <div id="button-wrapper" className="flex flex-row gap-2 align-middle">
-          {/* {isInSongPanel && (
+          <div
+            id="button-wrapper"
+            className="flex shrink-0 flex-row items-center gap-2"
+          >
+            {/* {isInSongPanel && (
             <Badge variant="destructive">Song already in the set</Badge>
           )} */}
-          {songOptionType === SongOptionTypeEnum.Standalone ? (
-            <Button
-              variant="destructive"
-              className="w-fit invisible group-hover:visible group-focus-within:visible"
-              onClick={() => onRemoveSongFromLibrary?.(songId)}
-            >
-              Delete
-            </Button>
-          ) : null}
-          {songOptionType === SongOptionTypeEnum.Standalone ? (
-            <Button
-              className="w-fit invisible group-hover:visible group-focus-within:visible"
-              onClick={() => {
-                onAddSongToSet?.({
-                  setListId: setListId as Id<"setlists">,
-                  trackId: songId as Id<"tracks">,
-                });
-                setShowAddToSet(true);
-              }}
-            >
-              Add to Set
-            </Button>
-          ) : null}
+            {songOptionType === SongOptionTypeEnum.Standalone ? (
+              <Button
+                variant="destructive"
+                className="w-fit opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+                // className="w-fit"
+                onClick={() => onRemoveSongFromLibrary?.(songId)}
+              >
+                Delete
+              </Button>
+            ) : null}
+            {songOptionType === SongOptionTypeEnum.Standalone && (
+              <>
+                <Select
+                  items={getSets?.map((set) => ({
+                    label: set.name,
+                    value: set._id,
+                  }))}
+                  value={setListId ?? ""}
+                  onValueChange={(value) =>
+                    addSongToSet({
+                      setListId: value as Id<"setlists">,
+                      trackId: songId as Id<"tracks">,
+                    })
+                  }
+                >
+                  <SelectTrigger className="w-[200px] border-transparen">
+                    <SelectValue placeholder="Add to a set" />
+                  </SelectTrigger>
+
+                  {/* <SelectContent className="w-[200px]">
+                    <SelectGroup>
+                      {getSets?.map((set) => (
+                        <SelectItem
+                          key={set._id}
+                          value={set._id}
+                          disabled={setIdsContainingSong?.includes(set._id)}
+                        >
+                          {set.name}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent> */}
+                  <SelectContent className="w-[240px]">
+                    {groupedSetsByShow?.map((show) => (
+                      <SelectGroup key={show._id}>
+                        <SelectLabel>{show.name}</SelectLabel>
+
+                        {show.sets.map((set) => (
+                          <SelectItem
+                            key={set._id}
+                            value={set._id}
+                            disabled={setIdsContainingSong?.includes(set._id)}
+                          >
+                            {set.name}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </>
+            )}
+
+            {/* {songOptionType === SongOptionTypeEnum.Standalone ? (
+              <Button
+                // className="w-fit invisible group-hover:visible group-focus-within:visible"
+                className="w-fit"
+                onClick={() => {
+                  onAddSongToSet?.({
+                    setListId: setListId as Id<"setlists">,
+                    trackId: songId as Id<"tracks">,
+                  });
+                  setShowAddToSet(true);
+                }}
+              >
+                Add to Set
+              </Button>
+            ) : null} */}
+          </div>
         </div>
+
         {songOptionType === SongOptionTypeEnum.Track ? (
           <div
             id="controls wrapper"

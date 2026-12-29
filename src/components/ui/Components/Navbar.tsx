@@ -25,22 +25,13 @@ export const Navbar = ({ onNewSongClick }: NavbarProps) => {
     <>
       <div className="sticky top-0 z-50 flex shrink-0 items-center justify-between bg-gray-100 px-4 h-16">
         <nav className="flex flex-row gap-4">
-          <Button
-            variant="link"
-            className={navLinkClass({
-              isActive: window.location.pathname === "/",
-            })}
-          >
-            <NavLink to="/">Home</NavLink>
-          </Button>
-          <Button
-            variant="link"
-            className={navLinkClass({
-              isActive: window.location.pathname === "/songs",
-            })}
-          >
-            <NavLink to="/songs">Songs</NavLink>
-          </Button>
+          <NavLink to="/" end className={navLinkClass}>
+            Home
+          </NavLink>
+
+          <NavLink to="/songs" className={navLinkClass}>
+            Songs
+          </NavLink>
         </nav>
         <Button className="w-fit" onClick={onNewSongClick}>
           New Song

@@ -9,7 +9,7 @@ import { Navbar } from "./components/ui/Components/Navbar";
 // import { Song } from "./components/ui/Components/Song";
 // import { Show } from "./components/ui/Components/Show";
 import { NewSongDialog } from "./components/ui/Components/NewSong";
-import { Outlet } from "react-router/internal/react-server-client";
+import { Outlet } from "react-router";
 
 type NewSong = {
   userId: Id<"users">;
@@ -37,7 +37,7 @@ export default function App() {
       />
 
       <main className="flex min-h-0 flex-1 overflow-hidden">
-        <div className="min-h-0 min-w-0 flex-1 items-center">
+        <div className="min-h-0 min-w-0 flex-1">
           <Outlet />
         </div>
       </main>

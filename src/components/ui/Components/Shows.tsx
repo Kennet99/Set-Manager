@@ -60,9 +60,14 @@ export const Show = ({
   const createSet = useMutation(api.setLists.createSetList);
   const deleteSet = useMutation(api.setLists.deleteSetList);
   const updateShowName = useMutation(api.shows.updateShowName);
+  const setListTracks = useQuery(
+    api.setListTracks.getSetListTracksBySetListId,
+    selectedSet?._id
+      ? { setListId: selectedSet._id as Id<"setlists"> }
+      : "skip",
+  );
 
   const [isNewDialogOpen, setIsNewDialogOpen] = useState(false);
-
   const [setName, setSetName] = useState(title);
 
   const [showEditButton, setShowEditButton] = useState(true);
@@ -70,21 +75,21 @@ export const Show = ({
 
   return (
     <>
-      <Card className="p-6">
-        <div className="flex flex-col gap-2 items-start">
+      <Card className="mx-auto w-full max-w-[640px] p-6">
+        <div className="flex min-w-0 flex-col items-start gap-2">
           <div
             id="show-top-wrapper"
-            className="flex flex-row w-full justify-between"
+            className="flex w-full min-w-0 flex-row justify-between gap-8"
           >
             <div
               id="show-info"
-              className="flex flex-col gap-2 items-start justify-around"
+              className="flex min-w-0 flex-col items-start justify-around gap-2"
             >
-              <h3 className="text-lg font-bold">
+              <h3 className="line-clamp-1 w-full truncate text-lg font-bold">
                 {title} {venue && `• ${venue}`} {date && `• ${date}`}
               </h3>
             </div>
-            <div id="show-options" className="flex flex-row gap-2">
+            <div id="show-options" className="flex shrink-0 flex-row gap-2">
               {!showEditButton && (
                 <Input
                   className="w-80"
@@ -128,6 +133,7 @@ export const Show = ({
                   setSetName("");
                   setIsNewDialogOpen(true);
                 }}
+                variant="outline"
               >
                 Add a set
               </Button>
@@ -138,7 +144,7 @@ export const Show = ({
               {!setLists ||
                 (setLists.length === 0 && (
                   <div className="flex flex-col gap-2 items-start">
-                    <h4 className="text-md font-semibold">
+                    <h4 className="text-md line-clamp-1 truncate font-semibold">
                       No sets for this show
                     </h4>
                     <Button
@@ -190,15 +196,20 @@ export const Show = ({
               </form>
             </DialogContent>
           </Dialog>
-
-          {setLists &&
-            setLists.map((set) => (
-              <div id="set-wrapper" className="flex flex-row gap-8">
+          {setLists && (
+            <div
+              id="set-wrapper"
+              className="flex w-full max-w-full flex-row gap-4 overflow-x-auto overflow-y-hidden p-0.5"
+            >
+              {setLists.map((set) => (
                 <Card
                   key={set._id}
-                  className="p-4 w-56 bg-neutral-100 border-0 stroke-2"
+                  className="w-56 shrink-0 bg-neutral-100 p-4 gap-2"
                 >
-                  <p className="font-semibold text-md" key={set._id}>
+                  <p
+                    className="text-md line-clamp-1 truncate font-semibold"
+                    key={set._id}
+                  >
                     {set.name}
                   </p>
                   <div className="flex flex-row gap-2 justify-between">
@@ -219,8 +230,9 @@ export const Show = ({
                     </Button>
                   </div>
                 </Card>
-              </div>
-            ))}
+              ))}
+            </div>
+          )}
         </div>
       </Card>
     </>

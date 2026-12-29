@@ -40,7 +40,7 @@ export const SongPanel = ({ toggleSidebar }: SongPanelProps) => {
   return (
     <div
       id="add-songs-panel"
-      className="flex h-full min-h-0 w-72 shrink-0 flex-col border-r-2 border-gray-200 p-4 pb-0"
+      className="flex h-full min-h-0 w-72 shrink-0 flex-col overflow-hidden border-r-2 border-gray-200 p-4 pb-0"
       style={{
         borderRight: `1px solid #e5e7eb`,
       }}
@@ -49,7 +49,9 @@ export const SongPanel = ({ toggleSidebar }: SongPanelProps) => {
         id="top-section"
         className="flex flex-row justify-between items-center pb-2"
       >
-        <p className="shrink-0 text-lg font-semibold pb-1">Add songs</p>
+        <p className="line-clamp-1 min-w-0 truncate pb-1 text-lg font-semibold">
+          Add songs
+        </p>
         <Button size="xs" variant="secondary" onClick={toggleSidebar}>
           <ChevronLeft />
         </Button>
@@ -68,7 +70,7 @@ export const SongPanel = ({ toggleSidebar }: SongPanelProps) => {
         />
       </div>
 
-      <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+      <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto pb-4">
         {(submittedSearch ? searchQuery : songs.getSongs)?.map((song) => (
           <SongResultSmall
             key={song._id}

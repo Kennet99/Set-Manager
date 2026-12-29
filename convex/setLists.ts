@@ -66,17 +66,3 @@ export const updateSetName = mutation({
     });
   },
 });
-
-// Add a song to a set
-// export const addSongToSet = mutation({
-//   args: {
-//     setListId: v.id("setlists"),
-//     trackId: v.id("tracks"),
-//   },
-//   handler: async (ctx, args) => {
-//     return await ctx.db.insert("setlistTracks", {
-//       setlistId: args.setListId,
-//       trackId: args.trackId,
-//     });
-//   },
-// });

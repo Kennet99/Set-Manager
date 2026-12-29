@@ -79,10 +79,7 @@ export const NewSongDialog = ({
           {/* <DialogDescription>
           </DialogDescription> */}
         </DialogHeader>
-        <form
-          className="max-w-40 w-full space-y-2 mb-8 grid grid-cols-2"
-          onSubmit={addSong}
-        >
+        <form className="grid w-full grid-cols-2 gap-4" onSubmit={addSong}>
           <Input
             placeholder="Song title"
             value={title}
@@ -122,14 +119,16 @@ export const NewSongDialog = ({
               })
             }
           />
-          <Button type="submit">Add</Button>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setIsDialogOpen(false)}
-          >
-            Cancel
-          </Button>
+          <div className="col-span-2 flex justify-end gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setIsDialogOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button type="submit">Add</Button>
+          </div>
         </form>
       </DialogContent>
     </Dialog>
