@@ -29,8 +29,6 @@ export const SongPanel = ({ toggleSidebar }: SongPanelProps) => {
     selectedSetId ? { setListId: selectedSetId as Id<"setlists"> } : "skip",
   );
 
-  // const addSongToSet = useMutation(api.setListTracks.addSongToSet);
-
   const trackIdsInSet = () => {
     return new Set(setListTracks?.map((entry) => entry.trackId) ?? []);
   };

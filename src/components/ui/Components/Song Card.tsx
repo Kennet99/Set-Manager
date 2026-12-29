@@ -15,9 +15,8 @@ import {
 } from "../select";
 import { SaveIcon, TrashIcon, EditIcon } from "lucide-react";
 import { Textarea } from "../textarea";
-import { useState } from "react";
-
-// type SongOptionType = "standalone" | "track" | "mini";
+import { useEffect, useState } from "react";
+import { MY_USER_ID } from "../../../App";
 
 export enum SongOptionTypeEnum {
   Standalone = "standalone",
@@ -80,9 +79,16 @@ export const Song = ({
   // const tracks = useQuery(api.setListTracks.getSetListTracksBySetListId, {
   //   setListId: setListId as Id<"setlists">,
   // });
+  const getSets = useQuery(api.setLists.getSetLists);
+  // const getSetListTracks = useQuery(api.setListTracks.getSetListTracks);
+  const setIdsContainingSong = useQuery(
+    api.setListTracks.getSetIdsContainingTrack,
+    { trackId: songId as Id<"tracks"> },
+  );
   const removeSongFromSet = useMutation(api.setListTracks.removeSongFromSet);
   const updateCuePoint = useMutation(api.setListTracks.updateCuePoint);
   const editNote = useMutation(api.setListTracks.editNote);
+  const addSongToSet = useMutation(api.setListTracks.addSongToSet);
 
   const [showNoteEditor, setShowNoteEditor] = useState(false);
 
@@ -108,9 +114,52 @@ export const Song = ({
   const cueInOption = cueOptions.find((option) => option.name === cueIn);
   const cueOutOption = cueOptions.find((option) => option.name === cueOut);
 
+  const hasNote = note && note.trim().length > 0;
+
+  const [showAddToSet, setShowAddToSet] = useState(false);
+
+  // const [selectedSet, setSelectedSet] = useState<string | null>(
+  //   setListId ?? null,
+  // );
+
   return (
     <Card className="group p-5 shrink-0">
       <div className="flex flex-col gap-1">
+        {songOptionType === SongOptionTypeEnum.Standalone && (
+          <>
+            <Select
+              items={getSets?.map((set) => ({
+                label: set.name,
+                value: set._id,
+              }))}
+              value={setListId ?? ""}
+              onValueChange={(value) =>
+                addSongToSet({
+                  setListId: value as Id<"setlists">,
+                  trackId: songId as Id<"tracks">,
+                })
+              }
+            >
+              <SelectTrigger className="w-[200px] border-transparen">
+                <SelectValue placeholder="Choose a set" />
+              </SelectTrigger>
+
+              <SelectContent className="w-[200px]">
+                <SelectGroup>
+                  {getSets?.map((set) => (
+                    <SelectItem
+                      key={set._id}
+                      value={set._id}
+                      disabled={setIdsContainingSong?.includes(set._id)}
+                    >
+                      {set.name}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </>
+        )}
         {/* {songOptionTypeBadge(songOptionType)} */}
         {/* <pre>Track ID: {songId}</pre>
         {setListTrackId && <pre>Set list track ID: {setListTrackId}</pre>} */}
@@ -128,12 +177,10 @@ export const Song = ({
             </p>
           </div>
         </div>
-        <div className="flex flex-row gap-2 align-middle">
-          {isInSongPanel && (
+        <div id="button-wrapper" className="flex flex-row gap-2 align-middle">
+          {/* {isInSongPanel && (
             <Badge variant="destructive">Song already in the set</Badge>
-          )}
-          {/* {cueIn !== undefined && <Badge>Cue In: {cueIn}</Badge>} */}
-          {/* {cueOut !== undefined && <Badge>Cue Out: {cueOut}</Badge>} */}
+          )} */}
           {songOptionType === SongOptionTypeEnum.Standalone ? (
             <Button
               variant="destructive"
@@ -146,12 +193,13 @@ export const Song = ({
           {songOptionType === SongOptionTypeEnum.Standalone ? (
             <Button
               className="w-fit invisible group-hover:visible group-focus-within:visible"
-              onClick={() =>
+              onClick={() => {
                 onAddSongToSet?.({
                   setListId: setListId as Id<"setlists">,
                   trackId: songId as Id<"tracks">,
-                })
-              }
+                });
+                setShowAddToSet(true);
+              }}
             >
               Add to Set
             </Button>
@@ -200,7 +248,6 @@ export const Song = ({
                   </SelectGroup>
                 </SelectContent>
               </Select>
-
               <Select
                 items={cueOptions.map((item) => ({
                   label: item.name,
@@ -262,10 +309,10 @@ export const Song = ({
             </div>
           </div>
         ) : null}
-        {note && showNoteEditor ? (
+        {showNoteEditor ? (
           <Textarea
             className="mt-2 min-h-2"
-            value={note ?? ""}
+            value={note ?? "Add a note"}
             onChange={(e) =>
               editNote({
                 setListTrackId: setListTrackId as Id<"setlistTracks">,
@@ -273,7 +320,13 @@ export const Song = ({
               })
             }
           />
-        ) : (
+        ) : // (
+        //   <p className="whitespace-pre-wrap text-sm text-muted-foreground pt-2">
+        //     {note ?? ""}
+        //   </p>
+        // )
+        undefined}
+        {hasNote && !showNoteEditor && (
           <p className="whitespace-pre-wrap text-sm text-muted-foreground pt-2">
             {note ?? ""}
           </p>

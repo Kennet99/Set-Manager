@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
-
+import { MY_USER_ID } from "../../../App";
 import { Button } from "../button";
 import { Input } from "../input";
 import {
@@ -27,8 +27,6 @@ type NewSong = {
   musicalKey: string;
   durationMs: number | "";
 };
-
-const MY_USER_ID = "jn72w3hcwmnh3npgdwde8yd24n8mtqcq" as Id<"users">;
 
 export const NewSongDialog = ({
   isDialogOpen,
@@ -78,12 +76,13 @@ export const NewSongDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>New Song</DialogTitle>
-          <DialogDescription>
-            Fill out the form below to add a new song.
-          </DialogDescription>
+          {/* <DialogDescription>
+          </DialogDescription> */}
         </DialogHeader>
-        <form className="max-w-40 w-full space-y-2 mb-8" onSubmit={addSong}>
-          {/* <h3>Add a new song</h3> */}
+        <form
+          className="max-w-40 w-full space-y-2 mb-8 grid grid-cols-2"
+          onSubmit={addSong}
+        >
           <Input
             placeholder="Song title"
             value={title}

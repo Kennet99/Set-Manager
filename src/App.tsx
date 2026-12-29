@@ -20,7 +20,7 @@ type NewSong = {
   durationMs: number | "";
 };
 
-// const MY_USER_ID = "jn72w3hcwmnh3npgdwde8yd24n8mtqcq" as Id<"users">;
+export const MY_USER_ID = "jn72w3hcwmnh3npgdwde8yd24n8mtqcq" as Id<"users">;
 
 export default function App() {
   // const setLists = useQuery(api.setLists.getSetLists);

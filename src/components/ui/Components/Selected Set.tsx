@@ -44,7 +44,11 @@ export const SelectedSet = () => {
             id="set-heading"
             className="flex flex-row justify-between items-center mb-4"
           >
-            {<h3 className="text-2xl font-semibold">{selectedSet?.name}</h3>}
+            {
+              <h3 className="text-2xl font-semibold">
+                {selectedSet?.name} • {setListTracks?.length ?? 0} tracks
+              </h3>
+            }
             <Button
               variant="secondary"
               onClick={() => setShowAddSongPanel(!showAddSongPanel)}

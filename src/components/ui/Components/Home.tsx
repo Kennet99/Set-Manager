@@ -6,18 +6,27 @@ import { useState } from "react";
 import type { Doc, Id } from "../../../../convex/_generated/dataModel";
 import { useNavigate } from "react-router";
 import { Button } from "../button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../dialog";
+import { Input } from "../input";
 
 export const HomePage = () => {
   const shows = useQuery(api.shows.getShows);
   const addShow = useMutation(api.shows.addShow);
   const deleteShow = useMutation(api.shows.deleteShow);
 
-  const sampleShow = {
-    userId: "jn72w3hcwmnh3npgdwde8yd24n8mtqcq" as Id<"users">,
-    name: "Sample Show",
-    showDate: "2024-06-01",
-    venue: "Sample Venue",
-  };
+  // const sampleShow = {
+  //   userId: "jn72w3hcwmnh3npgdwde8yd24n8mtqcq" as Id<"users">,
+  //   name: "Sample Show",
+  //   showDate: "2024-06-01",
+  //   venue: "Sample Venue",
+  // };
 
   const [selectedSet, setSelectedSet] = useState<Doc<"setlists"> | null>(null);
   const setListTracks = useQuery(
@@ -29,18 +38,62 @@ export const HomePage = () => {
       : "skip",
   );
 
+  const [showTitle, setShowTitle] = useState("");
+  const [isNewShowDialog, setIsNewShowDialog] = useState(false);
+
   const navigate = useNavigate();
   const navigateToSelectedSet = (setId: Id<"setlists">) => {
     navigate(`/sets/${setId}`);
   };
   return (
     <>
-      <div id="shows-wrapper" className="flex flex-col gap-8 p-4">
+      <div
+        id="shows-wrapper"
+        className="flex flex-col gap-8 p-4 overflow-y-scroll"
+      >
         <div className="top-wrapper flex flex-row justify-between items-center">
           <h3 className="text-lg font-semibold">My shows</h3>
-          <Button variant="secondary" onClick={() => addShow(sampleShow)}>
-            Add show
-          </Button>
+          <Dialog open={isNewShowDialog} onOpenChange={setIsNewShowDialog}>
+            <DialogTrigger>
+              <Button variant="secondary">Add Show</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add a new show</DialogTitle>
+                {/* <DialogDescription>
+                  Fill in the details for the new show.
+                </DialogDescription> */}
+              </DialogHeader>
+              <Input
+                placeholder="Show title"
+                value={showTitle}
+                onChange={(e) => setShowTitle(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    addShow({
+                      userId: "jn72w3hcwmnh3npgdwde8yd24n8mtqcq" as Id<"users">,
+                      name: showTitle,
+                    });
+                    setShowTitle("");
+                    setIsNewShowDialog(false);
+                  }
+                }}
+              />
+              <Button
+                variant="default"
+                onClick={() => {
+                  addShow({
+                    userId: "jn72w3hcwmnh3npgdwde8yd24n8mtqcq" as Id<"users">,
+                    name: showTitle,
+                  });
+                  setShowTitle("");
+                  setIsNewShowDialog(false);
+                }}
+              >
+                Add show
+              </Button>
+            </DialogContent>
+          </Dialog>
         </div>
         {shows &&
           shows.map((show) => (

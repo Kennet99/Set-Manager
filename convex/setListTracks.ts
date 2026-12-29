@@ -44,6 +44,19 @@ export const getSetListTracksBySetListId = query({
   },
 });
 
+// Get set IDs containing a specific track
+export const getSetIdsContainingTrack = query({
+  args: { trackId: v.id("tracks") },
+  handler: async (ctx, args) => {
+    const entries = await ctx.db
+      .query("setlistTracks")
+      .withIndex("by_track", (query) => query.eq("trackId", args.trackId))
+      .collect();
+
+    return entries.map((entry) => entry.setlistId);
+  },
+});
+
 // Add a song to a set:
 export const addSongToSet = mutation({
   args: {

@@ -14,8 +14,8 @@ export const addShow = mutation({
   args: {
     userId: v.id("users"),
     name: v.string(),
-    showDate: v.string(),
-    venue: v.string(),
+    // showDate: v.string(),
+    // venue: v.string(),
   },
   handler: async (ctx, args) => {
     return await ctx.db.insert("shows", args);
